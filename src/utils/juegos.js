@@ -9,3 +9,23 @@ export function filtrarJuegos(juegos, {plataforma, genero}){ //De la lista juego
             (genero === 'Todos' || juego.genero === genero), //Lo mismo pero con el genero
     ) 
 }
+
+// Busca dentro del catálogo ya cargado: los juegos cuyo título contiene el texto (sin mirar mayúsculas)
+export function buscarJuegos(juegos, texto) { //Juegos es la lista. Textp es lo que pone el usuario
+  const buscado = texto.trim().toLowerCase() //quitamos los espacios y lo pasamos a minusculas
+  return juegos.filter((juego) => juego.titulo.toLowerCase().includes(buscado))//Recorre la lista y mira los que cumplen la condicion
+}
+
+// Convierte un juego tal como llega de FreeToGame a nuestro modelo (docs/datos.md)
+export function adaptarJuego(juegoApi) {
+  return {
+    id: juegoApi.id,
+    titulo: juegoApi.title,
+    plataformas: juegoApi.platform.split(',').map((plataforma) => plataforma.trim()),
+    genero: juegoApi.genre,
+    valoracionMedia: null,
+    tendencia: null,
+    descripcion: juegoApi.short_description,
+    imagen: juegoApi.thumbnail,
+  }
+}
