@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react'
 import { pedirJuegos } from '../data/api' //La funcion de api.js que pide todos los juegos a freetogame
 
-//Esto es un hook: una funcion nuestra que empieza por "use" y usa useState y useEffect dentro
-//Se encarga de traer los juegos y de decir en que punto esta: cargando, error o ya estan
-//Asi la pantalla del Catalogo no tiene que saber nada de internet, solo pinta lo que le damos
+
 export function useJuegos() {
   const [juegos, setJuegos] = useState([]) //Aqui guardamos los juegos cuando lleguen. Empieza como lista vacia
   const [cargando, setCargando] = useState(true) //Empieza en true porque nada mas abrir la pantalla ya estamos cargando
