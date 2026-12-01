@@ -1,23 +1,30 @@
 import { useParams, useNavigate } from 'react-router-dom'
-import { JUEGOS } from '../data/juegos'
-import { encontrarJuegoPorId } from '../utils/encontrarJuegoPorId'
+import { useJuego } from '../hooks/useJuego' //Nuestro hook que pide un juego por su id
+import Cargando from '../components/Cargando'
+import ErrorCarga from '../components/ErrorCarga'
 import Portada from '../components/Portada'
 import Valoracion from '../components/Valoracion'
 import Plataformas from '../components/Plataformas'
 import NoEncontrado from './NoEncontrado'
 
-// Temporal: el equipo de datos sustituira JUEGOS por useJuego(id) + API.
+//La ficha de un juego. Se abre al pulsar una tarjeta del Catalogo, en /juego/:id
+//Por ejemplo /juego/517 es la ficha de Lost Ark
 export default function DetalleJuego() {
-  const { id } = useParams()
-  const navigate = useNavigate()
-  const juego = encontrarJuegoPorId(JUEGOS, id)
+  const { id } = useParams() //useParams lee la direccion: en /juego/517 nos da id = "517"
+  const navigate = useNavigate() //useNavigate sirve para cambiar de pantalla desde el codigo (boton volver)
+  const { juego, cargando, error, noExiste, reintentar } = useJuego(id) //Pedimos ese juego a la api con nuestro hook
 
-  if (!juego) return <NoEncontrado mensaje="Ese juego no existe." />
+  //Igual que en el Catalogo, enseñamos una cosa u otra segun como vaya:
+  if (cargando) return <Cargando texto="Cargando el juego…" /> //1. Esperando a la api
+  if (error) return <ErrorCarga mensaje={error} onReintentar={reintentar} /> //2. La api ha fallado
+  if (noExiste) return <NoEncontrado mensaje="Ese juego no existe." /> //3. El id no existe (por ejemplo /juego/99999): pantalla 404
 
+  //4. Todo bien: pintamos la ficha con los datos del juego
+  //El boton de volver usa navigate para llevarnos otra vez al Catalogo
   return (
     <section className="pantalla-detalle">
-      <button className="boton-volver" type="button" onClick={() => navigate('/')}>
-        <span aria-hidden="true">{String.fromCharCode(8592)}</span> Volver a Tendencia
+      <button className="boton-volver" type="button" onClick={() => navigate('/catalogo')}>
+        <span aria-hidden="true">←</span> Volver al catálogo
       </button>
       <Portada juego={juego} />
       <h2>{juego.titulo}</h2>
