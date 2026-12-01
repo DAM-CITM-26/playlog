@@ -88,7 +88,7 @@ export default function Tendencia() {
           </span>
         </div>
 
-        <ListaJuegos juegos={juegosOrdenados} />
+        <ListaJuegos juegos={juegosOrdenados} conEnlace={false} />
       </section>
     </section>
   )
