@@ -1,8 +1,11 @@
 
-import { Route, Routes } from 'react-router-dom'
+import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
 import Tendencia from './pages/Tendencia'
+import Catalogo from './pages/Catalogo'
 import Biblioteca from './pages/Biblioteca'
+import DetalleJuego from './pages/DetalleJuego'
+import NoEncontrado from './pages/NoEncontrado'
 
 export default function App() {
   return (
