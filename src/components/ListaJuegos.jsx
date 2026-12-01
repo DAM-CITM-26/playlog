@@ -2,14 +2,9 @@
 import TarjetaJuego from './TarjetaJuego'
 import Vacio from './Vacio'
 
-export default function ListaJuegos({ juegos }) {
+export default function ListaJuegos({ juegos, mostrarPuesto = true }) {
   if (juegos.length === 0) {
-    return (
-      <Vacio
-        icono="🔎"
-        texto="No hay juegos con estos filtros."
-      />
-    )
+    return <Vacio icono="🔎" texto="No hay juegos con estos filtros." />
   }
 
   return (
@@ -18,7 +13,7 @@ export default function ListaJuegos({ juegos }) {
         <TarjetaJuego
           key={juego.id}
           juego={juego}
-          puesto={indice + 1}
+          puesto={mostrarPuesto ? indice + 1 : null}
         />
       ))}
     </div>
