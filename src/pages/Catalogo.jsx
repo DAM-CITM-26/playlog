@@ -4,14 +4,16 @@ import { buscarJuegos } from '../utils/juegos' //La funcion pura que filtra los 
 import Cargando from '../components/Cargando'
 import ErrorCarga from '../components/ErrorCarga'
 import ListaJuegos from '../components/ListaJuegos'
+import SinConexion from '../components/SinConexion'
 
 //La pantalla Catalogo (/catalogo): todos los juegos de freetogame con un buscador arriba
 //Esta pantalla solo pinta: pedir los datos lo hace useJuegos y buscar lo hace buscarJuegos
 export default function Catalogo() {
-  const { juegos, cargando, error, reintentar } = useJuegos() //Cogemos lo que nos devuelve el hook
+  const { juegos, cargando, error, sinConexion, reintentar } = useJuegos() //Cogemos lo que nos devuelve el hook
   const [texto, setTexto] = useState('') //Lo que va escribiendo el usuario en el buscador. Empieza vacio
 
   //Segun en que punto este la carga, enseñamos una cosa u otra:
+  if (sinConexion) return <SinConexion /> //0. No hay internet: solo el aviso, ninguna tarjeta
   if (cargando) return <Cargando texto="Cargando juegos…" /> //1. Todavia esperando a la api
   if (error) return <ErrorCarga mensaje={error} onReintentar={reintentar} /> //2. La api ha fallado
 

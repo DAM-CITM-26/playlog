@@ -3,37 +3,48 @@ import { useState } from 'react'
 
 import Chips from '../components/Chips'
 import ListaJuegos from '../components/ListaJuegos'
+import Cargando from '../components/Cargando'
+import ErrorCarga from '../components/ErrorCarga'
+import SinConexion from '../components/SinConexion'
 
-import { JUEGOS } from '../data/juegos'
+//Los juegos salen de la api con el mismo hook que el Catalogo (antes salian fijos de src/data/juegos.js)
+import { useJuegos } from '../hooks/useJuegos'
 
 import {
   filtrarJuegos,
   ordenarPorTendencia,
 } from '../utils/juegos'
 
+//Las opciones son los valores que trae de verdad freetogame: todos sus juegos son de PC o de navegador
+//Con las de los datos de ejemplo (PlayStation, Xbox, Acción…) los filtros no encontrarian ningun juego
 const OPCIONES_PLATAFORMA = [
   'Todas',
-  'PC',
-  'PlayStation',
-  'Xbox',
-  'Switch',
+  'PC (Windows)',
+  'Web Browser',
 ]
 
 const OPCIONES_GENERO = [
   'Todos',
-  'Acción',
-  'Aventura',
-  'RPG',
-  'Deportes',
-  'Estrategia',
+  'MMORPG',
+  'Shooter',
+  'Strategy',
+  'Card Game',
+  'MOBA',
+  'Sports',
 ]
 
 export default function Tendencia() {
+  const { juegos, cargando, error, sinConexion, reintentar } = useJuegos()
   const [plataforma, setPlataforma] = useState('Todas')
   const [genero, setGenero] = useState('Todos')
 
+  //Igual que en el Catalogo: sin internet, cargando o con error no se pinta ninguna tarjeta
+  if (sinConexion) return <SinConexion />
+  if (cargando) return <Cargando texto="Cargando juegos…" />
+  if (error) return <ErrorCarga mensaje={error} onReintentar={reintentar} />
+
   // Filtramos según la plataforma y el género.
-  const juegosFiltrados = filtrarJuegos(JUEGOS, {
+  const juegosFiltrados = filtrarJuegos(juegos, {
     plataforma,
     genero,
   })

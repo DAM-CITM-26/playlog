@@ -5,6 +5,7 @@ import ErrorCarga from '../components/ErrorCarga'
 import Portada from '../components/Portada'
 import Valoracion from '../components/Valoracion'
 import Plataformas from '../components/Plataformas'
+import SinConexion from '../components/SinConexion'
 import NoEncontrado from './NoEncontrado'
 
 //La ficha de un juego. Se abre al pulsar una tarjeta del Catalogo, en /juego/:id
@@ -12,9 +13,10 @@ import NoEncontrado from './NoEncontrado'
 export default function DetalleJuego() {
   const { id } = useParams() //useParams lee la direccion: en /juego/517 nos da id = "517"
   const navigate = useNavigate() //useNavigate sirve para cambiar de pantalla desde el codigo (boton volver)
-  const { juego, cargando, error, noExiste, reintentar } = useJuego(id) //Pedimos ese juego a la api con nuestro hook
+  const { juego, cargando, error, noExiste, sinConexion, reintentar } = useJuego(id) //Pedimos ese juego a la api con nuestro hook
 
   //Igual que en el Catalogo, enseñamos una cosa u otra segun como vaya:
+  if (sinConexion) return <SinConexion /> //0. No hay internet: solo el aviso, ninguna ficha
   if (cargando) return <Cargando texto="Cargando el juego…" /> //1. Esperando a la api
   if (error) return <ErrorCarga mensaje={error} onReintentar={reintentar} /> //2. La api ha fallado
   if (noExiste) return <NoEncontrado mensaje="Ese juego no existe." /> //3. El id no existe (por ejemplo /juego/99999): pantalla 404
