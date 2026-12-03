@@ -1,16 +1,19 @@
-import { adaptarJuego } from '../utils/juegos'
+import { adaptarJuego, ponerTendencia } from '../utils/juegos'
 
 //Hablamos con iternet, usaremos la basde de freetogame
 const URL_API = 'https://www.freetogame.com/api'
 
 
-export async function pedirJuegos() { //Funcion para conectar con internet
-  const respuesta = await fetch(`${URL_API}/games`) //Hacemos la peticion a freetogame
+//Si le pasamos orden = 'popularity', freetogame nos los da de mas a menos popular (para Tendencia)
+export async function pedirJuegos(orden) { //Funcion para conectar con internet
+  const direccion = orden ? `${URL_API}/games?sort-by=${orden}` : `${URL_API}/games` //Con orden o sin orden
+  const respuesta = await fetch(direccion) //Hacemos la peticion a freetogame
   if (!respuesta.ok) {
     throw new Error('No se han podido cargar los juegos.') //if si hay un error
   }
   const datos = await respuesta.json() //convierte el texto que ha llegado en una lista de objetos de JavaScript
-  return datos.map(adaptarJuego)
+  const juegos = datos.map(adaptarJuego)
+  return orden === 'popularity' ? ponerTendencia(juegos) : juegos //Si es la lista de populares, les ponemos su tendencia
 }
 
 //.map(adaptarJuego) pasa cada juego por adaptarJuego (juegos.js) y crea una lista nueva con el resultado:
