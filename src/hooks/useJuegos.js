@@ -19,7 +19,7 @@ export function useJuegos(orden) {
 
     async function cargar() { //Es async porque hay que esperar a que conteste internet
       try { //"Intenta hacer esto"
-        const lista = await pedirJuegos() //await = esperamos aqui hasta que freetogame conteste
+        const lista = await pedirJuegos(orden) //await = esperamos aqui hasta que freetogame conteste
         if (!cancelado) {
           setJuegos(lista) //Si seguimos en la pantalla, guardamos los juegos
           setError(null) //Y quitamos el error si venia de un fallo anterior
@@ -38,8 +38,7 @@ export function useJuegos(orden) {
     return () => {
       cancelado = true
     }
-  }, [intento, enLinea]) //Dependencias: el efecto se ejecuta al abrir la pantalla, al pulsar Reintentar (intento) y cuando vuelve internet (enLinea)
-
+   }, [orden, intento, enLinea]) //Dependencias: el efecto se ejecuta al abrir la pantalla, si cambia el orden, al pulsar Reintentar (intento) y cuando vuelve internet (enLinea)
   //Lo que pasa cuando el usuario pulsa el boton Reintentar
   function reintentar() {
     setError(null) //Quitamos el error de la pantalla
