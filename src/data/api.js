@@ -1,4 +1,4 @@
-import { adaptarJuego } from '../utils/juegos'
+import { adaptarJuego, ponerTendencia } from '../utils/juegos'
 
 //Hablamos con iternet, usaremos la basde de freetogame
 const URL_API = 'https://www.freetogame.com/api'
@@ -8,16 +8,16 @@ const URL_API = 'https://www.freetogame.com/api'
 //las reutilizaba sin conectarse: sin internet seguian saliendo las fichas ya visitadas y las demas no
 const SIN_CACHE = { cache: 'no-store' }
 
-export async function pedirJuegos() { //Funcion para conectar con internet
-  //sort-by=popularity: la lista llega ordenada de mas a menos popular (la usa tambien Tendencia)
-  const respuesta = await fetch(`${URL_API}/games?sort-by=popularity`, SIN_CACHE) //Hacemos la peticion a freetogame
+//Si le pasamos orden = 'popularity', freetogame nos los da de mas a menos popular (para Tendencia)
+export async function pedirJuegos(orden) { //Funcion para conectar con internet
+  const direccion = orden ? `${URL_API}/games?sort-by=${orden}` : `${URL_API}/games` //Con orden o sin orden
+  const respuesta = await fetch(direccion, SIN_CACHE) //Hacemos la peticion a freetogame
   if (!respuesta.ok) {
     throw new Error('No se han podido cargar los juegos.') //if si hay un error
   }
   const datos = await respuesta.json() //convierte el texto que ha llegado en una lista de objetos de JavaScript
-  //La api no trae un numero de tendencia, pero la lista ya viene por popularidad:
-  //el primero recibe la tendencia mas alta, y asi ordenarPorTendencia funciona igual que con los datos de ejemplo
-  return datos.map((juego, posicion) => ({ ...adaptarJuego(juego), tendencia: datos.length - posicion }))
+  const juegos = datos.map(adaptarJuego)
+  return orden === 'popularity' ? ponerTendencia(juegos) : juegos //Si es la lista de populares, les ponemos su tendencia
 }
 
 //.map(adaptarJuego) pasa cada juego por adaptarJuego (juegos.js) y crea una lista nueva con el resultado:

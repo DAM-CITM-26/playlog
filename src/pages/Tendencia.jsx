@@ -1,105 +1,62 @@
-
 import { useState } from 'react'
-
 import Chips from '../components/Chips'
 import ListaJuegos from '../components/ListaJuegos'
 import Cargando from '../components/Cargando'
 import ErrorCarga from '../components/ErrorCarga'
 import SinConexion from '../components/SinConexion'
-
-//Los juegos salen de la api con el mismo hook que el Catalogo (antes salian fijos de src/data/juegos.js)
-import { useJuegos } from '../hooks/useJuegos'
-
+import { useJuegos } from '../hooks/useJuegos' //El mismo hook que el Catalogo, pero pidiendo los mas populares
 import {
   filtrarJuegos,
-  ordenarPorTendencia,
+  masPopulares,
+  plataformasDisponibles,
+  generosPrincipales,
 } from '../utils/juegos'
 
-//Las opciones son los valores que trae de verdad freetogame: todos sus juegos son de PC o de navegador
-//Con las de los datos de ejemplo (PlayStation, Xbox, Acción…) los filtros no encontrarian ningun juego
-const OPCIONES_PLATAFORMA = [
-  'Todas',
-  'PC (Windows)',
-  'Web Browser',
-]
-
-const OPCIONES_GENERO = [
-  'Todos',
-  'MMORPG',
-  'Shooter',
-  'Strategy',
-  'Card Game',
-  'MOBA',
-  'Sports',
-]
-
+//La pantalla Tendencia (/): los 10 juegos mas populares de freetogame, con chips de plataforma y de genero
+//Antes usaba los juegos de ejemplo de src/data/juegos.js, ahora todo viene de la api
 export default function Tendencia() {
-  const { juegos, cargando, error, sinConexion, reintentar } = useJuegos()
-  const [plataforma, setPlataforma] = useState('Todas')
-  const [genero, setGenero] = useState('Todos')
+  const { juegos, cargando, error, sinConexion, reintentar } = useJuegos('popularity') //Pedimos los juegos de mas a menos popular
+  const [plataforma, setPlataforma] = useState('Todas') //El chip de plataforma elegido
+  const [genero, setGenero] = useState('Todos') //El chip de genero elegido
 
-  //Igual que en el Catalogo: sin internet, cargando o con error no se pinta ninguna tarjeta
-  if (sinConexion) return <SinConexion />
-  if (cargando) return <Cargando texto="Cargando juegos…" />
-  if (error) return <ErrorCarga mensaje={error} onReintentar={reintentar} />
+  if (sinConexion) return <SinConexion /> //Sin internet: solo el aviso, ninguna tarjeta
+  if (cargando) return <Cargando texto="Cargando juegos en tendencia…" /> //Esperando a la api
+  if (error) return <ErrorCarga mensaje={error} onReintentar={reintentar} /> //La api ha fallado
 
-  // Filtramos según la plataforma y el género.
-  const juegosFiltrados = filtrarJuegos(juegos, {
-    plataforma,
-    genero,
-  })
+  //Los chips salen de los juegos que han llegado (asi solo hay opciones que existen)
+  const opcionesPlataforma = ['Todas', ...plataformasDisponibles(juegos)]
+  const opcionesGenero = ['Todos', ...generosPrincipales(juegos, 5)]
 
-  // Ordenamos los resultados por tendencia descendente.
-  const juegosOrdenados = ordenarPorTendencia(juegosFiltrados)
+  //Filtramos con los dos chips y nos quedamos con los 10 mas populares
+  const juegosTendencia = masPopulares(filtrarJuegos(juegos, { plataforma, genero }), 10)
 
   return (
     <section className="pantalla-tendencia">
       <div className="titulo-pagina">
         <h2>🔥 Tendencia</h2>
-        <p>
-          Descubre los videojuegos más populares.
-        </p>
+        <p>Los juegos gratis más populares ahora mismo.</p>
       </div>
 
       <section className="seccion filtros">
         <h3 id="titulo-plataformas">Plataforma</h3>
-
         <div aria-labelledby="titulo-plataformas">
-          <Chips
-            opciones={OPCIONES_PLATAFORMA}
-            valor={plataforma}
-            onCambio={setPlataforma}
-          />
+          <Chips opciones={opcionesPlataforma} valor={plataforma} onCambio={setPlataforma} />
         </div>
       </section>
 
       <section className="seccion filtros">
         <h3 id="titulo-generos">Género</h3>
-
         <div aria-labelledby="titulo-generos">
-          <Chips
-            opciones={OPCIONES_GENERO}
-            valor={genero}
-            onCambio={setGenero}
-          />
+          <Chips opciones={opcionesGenero} valor={genero} onCambio={setGenero} />
         </div>
       </section>
 
-      <section
-        className="seccion resultados"
-        aria-labelledby="titulo-resultados"
-      >
+      <section className="seccion resultados" aria-labelledby="titulo-resultados">
         <div className="resultados-cabecera">
-          <h3 id="titulo-resultados">
-            Juegos en tendencia
-          </h3>
-
-          <span className="contador">
-            {juegosOrdenados.length} juegos
-          </span>
+          <h3 id="titulo-resultados">Juegos en tendencia</h3>
+          <span className="contador">{juegosTendencia.length} juegos</span>
         </div>
-
-        <ListaJuegos juegos={juegosOrdenados} conEnlace={false} />
+        <ListaJuegos juegos={juegosTendencia} />
       </section>
     </section>
   )

@@ -3,7 +3,7 @@ import { pedirJuegos } from '../data/api' //La funcion de api.js que pide todos 
 import { useConexion } from './useConexion' //Nos dice si hay internet o no
 
 
-export function useJuegos() {
+export function useJuegos(orden) {
   const [juegos, setJuegos] = useState([]) //Aqui guardamos los juegos cuando lleguen. Empieza como lista vacia
   const [cargando, setCargando] = useState(true) //Empieza en true porque nada mas abrir la pantalla ya estamos cargando
   const [error, setError] = useState(null) //null = no hay error. Si algo falla aqui guardamos el mensaje
