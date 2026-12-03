@@ -3,6 +3,7 @@ import Chips from '../components/Chips'
 import ListaJuegos from '../components/ListaJuegos'
 import Cargando from '../components/Cargando'
 import ErrorCarga from '../components/ErrorCarga'
+import SinConexion from '../components/SinConexion'
 import { useJuegos } from '../hooks/useJuegos' //El mismo hook que el Catalogo, pero pidiendo los mas populares
 import {
   filtrarJuegos,
@@ -14,10 +15,11 @@ import {
 //La pantalla Tendencia (/): los 10 juegos mas populares de freetogame, con chips de plataforma y de genero
 //Antes usaba los juegos de ejemplo de src/data/juegos.js, ahora todo viene de la api
 export default function Tendencia() {
-  const { juegos, cargando, error, reintentar } = useJuegos('popularity') //Pedimos los juegos de mas a menos popular
+  const { juegos, cargando, error, sinConexion, reintentar } = useJuegos('popularity') //Pedimos los juegos de mas a menos popular
   const [plataforma, setPlataforma] = useState('Todas') //El chip de plataforma elegido
   const [genero, setGenero] = useState('Todos') //El chip de genero elegido
 
+  if (sinConexion) return <SinConexion /> //Sin internet: solo el aviso, ninguna tarjeta
   if (cargando) return <Cargando texto="Cargando juegos en tendencia…" /> //Esperando a la api
   if (error) return <ErrorCarga mensaje={error} onReintentar={reintentar} /> //La api ha fallado
 
