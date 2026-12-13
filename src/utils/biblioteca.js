@@ -1,0 +1,32 @@
+//Los tres estados que puede tener un juego en mi biblioteca
+export const ESTADOS = ['Jugado', 'Jugando', 'Quiero jugar']
+
+//Busca en la biblioteca la entrada de un juego. Si no esta, devuelve undefined
+export function buscarEntrada(biblioteca, juegoId) {
+  return biblioteca.find((entrada) => entrada.juegoId === juegoId)
+}
+
+//Devuelve una biblioteca NUEVA con el juego actualizado (no toca la que recibe)
+//Si el juego no estaba, lo añade; si ya estaba, lo cambia sin repetirlo
+export function actualizarEntrada(biblioteca, juego, cambios) {
+  //Miramos si el juego ya estaba en la biblioteca
+  let actual = buscarEntrada(biblioteca, juego.id)
+
+  //Si no estaba, le creamos una ficha nueva
+  if (actual === undefined) {
+    actual = {
+      juegoId: juego.id,
+      titulo: juego.titulo,
+      genero: juego.genero,
+      estado: 'Quiero jugar',
+      valoracion: 0,
+      resena: '',
+    }
+  }
+
+  //Quitamos el juego de la lista (para no repetirlo)
+  const sinElJuego = biblioteca.filter((entrada) => entrada.juegoId !== juego.id)
+
+  //Devolvemos la lista con el juego otra vez, con los cambios puestos encima
+  return [...sinElJuego, { ...actual, ...cambios }]
+}
