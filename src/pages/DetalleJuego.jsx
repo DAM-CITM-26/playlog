@@ -12,6 +12,7 @@ import Chips from '../components/Chips'
 import PanelResena from '../components/PanelResena'
 import { BibliotecaContext } from '../context/biblioteca-context'
 import { ESTADOS } from '../utils/biblioteca'
+import estilos from './DetalleJuego.module.css'
 
 //La ficha de un juego, en /juego/:id. Ademas de sus datos, deja marcarlo en la biblioteca
 export default function DetalleJuego() {
@@ -26,17 +27,17 @@ export default function DetalleJuego() {
   if (noExiste) return <NoEncontrado mensaje="Ese juego no existe." />
 
   return (
-    <section className="pantalla-detalle">
-      <button className="boton-volver" type="button" onClick={() => navigate('/catalogo')}>
+    <section className={estilos.pantalla}>
+      <button className={estilos.volver} type="button" onClick={() => navigate('/catalogo')}>
         <span aria-hidden="true">←</span> Volver al catálogo
       </button>
-      <Portada juego={juego} />
+      <Portada juego={juego} className={estilos.portada} />
       <h2>{juego.titulo}</h2>
-      <p>{juego.descripcion}</p>
+      <p className={estilos.descripcion}>{juego.descripcion}</p>
       <Valoracion valor={juego.valoracionMedia} />
       <Plataformas plataformas={juego.plataformas} />
 
-      <section className="seccion">
+      <section className={estilos.biblioteca}>
         <h3>En mi biblioteca</h3>
         <Chips
           opciones={ESTADOS}

@@ -4,6 +4,7 @@ import ListaJuegos from '../components/ListaJuegos'
 import Cargando from '../components/Cargando'
 import ErrorCarga from '../components/ErrorCarga'
 import SinConexion from '../components/SinConexion'
+import estilos from './Tendencia.module.css'
 import { useJuegos } from '../hooks/useJuegos' //El mismo hook que el Catalogo, pero pidiendo los mas populares
 import {
   filtrarJuegos,
@@ -31,30 +32,30 @@ export default function Tendencia() {
   const juegosTendencia = masPopulares(filtrarJuegos(juegos, { plataforma, genero }), 10)
 
   return (
-    <section className="pantalla-tendencia">
-      <div className="titulo-pagina">
+    <section className={estilos.pantalla}>
+      <div className={estilos.cabecera}>
         <h2>🔥 Tendencia</h2>
         <p>Los juegos gratis más populares ahora mismo.</p>
       </div>
 
-      <section className="seccion filtros">
+      <section className={estilos.filtros}>
         <h3 id="titulo-plataformas">Plataforma</h3>
         <div aria-labelledby="titulo-plataformas">
           <Chips opciones={opcionesPlataforma} valor={plataforma} onCambio={setPlataforma} />
         </div>
       </section>
 
-      <section className="seccion filtros">
+      <section className={estilos.filtros}>
         <h3 id="titulo-generos">Género</h3>
         <div aria-labelledby="titulo-generos">
           <Chips opciones={opcionesGenero} valor={genero} onCambio={setGenero} />
         </div>
       </section>
 
-      <section className="seccion resultados" aria-labelledby="titulo-resultados">
-        <div className="resultados-cabecera">
+      <section className={estilos.resultados} aria-labelledby="titulo-resultados">
+        <div className={estilos.resultadosCabecera}>
           <h3 id="titulo-resultados">Juegos en tendencia</h3>
-          <span className="contador">{juegosTendencia.length} juegos</span>
+          <span className={estilos.contador}>{juegosTendencia.length} juegos</span>
         </div>
         <ListaJuegos juegos={juegosTendencia} />
       </section>
