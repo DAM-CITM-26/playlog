@@ -1,4 +1,4 @@
-
+import estilos from './Portada.module.css'
 const ICONOS = {
   'Acción': '⚔️',
   'Aventura': '🗺️',
@@ -15,10 +15,10 @@ const COLORES = {
   'Estrategia': '#7D6031',
 }
 
-export default function Portada({ juego }) {
+export default function Portada({ juego, className = '' }) {
   return (
     <div
-      className="portada"
+      className={`portada ${estilos.portada} ${className}`}
       style={{
         backgroundColor: COLORES[juego.genero] || '#1A1B33',
       }}

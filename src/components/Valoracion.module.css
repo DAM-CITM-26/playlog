@@ -1,0 +1,17 @@
+.valoracion {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.estrella {
+  color: var(--color-acento);
+  font-size: 1.1rem;
+}
+
+.maxima {
+  color: var(--color-texto-suave);
+  font-weight: 400;
+}
