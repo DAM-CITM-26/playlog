@@ -1,58 +1,67 @@
-# Rutas de Playlog - Sprint 2
+# Rutas de Playlog - Sprint 3
 
-## Arbol de rutas
+## Organización
 
-```text
-BrowserRouter
-└── Layout (Cabecera + Outlet + BarraPestanas)
-    ├── /                → Tendencia
-    ├── /catalogo         → Catalogo
-    ├── /biblioteca       → Biblioteca (contenido provisional)
-    ├── /juego/:id        → DetalleJuego
-    └── *                 → NoEncontrado (404)
-```
+`HashRouter` envuelve la aplicación en `src/main.jsx`. `App.jsx` mantiene
+las rutas dentro de `BibliotecaProvider`, por lo que la ficha y la
+Biblioteca comparten los guardados.
 
-La navegación usa React Router con URLs reales. El layout compartido
-mantiene la cabecera y la barra de pestañas en todas las rutas.
+Todas las pantallas usan `Layout`, que conserva `Cabecera` y
+`BarraPestanas`. Su `Outlet` es el lugar donde React Router muestra la
+pantalla correspondiente a la ruta.
 
 ## Tabla de rutas
 
-| Ruta | Pantalla | Componente | Funcionamiento |
+| Ruta interna | Dirección dentro de la app | Pantalla | Funcionamiento |
 |---|---|---|---|
-| `/` | Tendencia | `src/pages/Tendencia.jsx` | Pantalla inicial, ranking y filtros del Sprint 1 |
-| `/catalogo` | Catalogo | `src/pages/Catalogo.jsx` | Listado provisional; el equipo de datos conectara la API |
-| `/biblioteca` | Biblioteca | `src/pages/Biblioteca.jsx` | Ruta activa; contenido pendiente segun el sprint |
-| `/juego/:id` | Detalle del juego | `src/pages/DetalleJuego.jsx` | `useParams()` obtiene el ID; validacion temporal contra datos locales |
-| `*` | No encontrado | `src/pages/NoEncontrado.jsx` | Cualquier ruta desconocida muestra 404 y permite volver |
+| `/` | `#/` | `Tendencia.jsx` | Usa `useJuegos('popularity')`, filtros y ranking de los juegos de la API |
+| `/catalogo` | `#/catalogo` | `Catalogo.jsx` | Usa `useJuegos()` y filtra los juegos cargados con el buscador |
+| `/biblioteca` | `#/biblioteca` | `Biblioteca.jsx` | Lee el Context y filtra los guardados por Jugado, Jugando o Quiero jugar |
+| `/juego/:id` | `#/juego/:id` | `DetalleJuego.jsx` | Lee el ID con `useParams()`, pide el juego con `useJuego(id)` y permite cambiar su estado en la biblioteca |
+| `*` | Cualquier ruta desconocida detrás de `#` | `NoEncontrado.jsx` | Muestra 404 y permite volver a Tendencia |
 
-## Navegacion entre pantallas
+Tendencia, Catálogo y la ficha contemplan carga, fallo de petición y falta
+de conexión. Si la API indica que un juego no existe, la ficha también
+muestra `NoEncontrado`. Las pantallas no hacen `fetch`: la comunicación
+con FreeToGame está en `src/data/api.js` y en los hooks.
 
-- `BrowserRouter` envuelve la app en `src/main.jsx`.
-- `Routes` y `Route` definen rutas en `src/App.jsx`.
-- `Layout` contiene un `Outlet` para la pantalla activa.
-- `BarraPestanas` usa `NavLink` y marca la pestana activa.
-- `TarjetaJuego` usa `Link` para abrir `/juego/:id`.
-- `DetalleJuego` usa `useParams` para recuperar el ID y `useNavigate` para volver.
-- `NoEncontrado` usa `useNavigate` para volver a la pantalla de Tendencia.
+## Navegación entre pantallas
+
+- `Routes` y `Route` definen las rutas en `App.jsx`.
+- `BarraPestanas` usa `NavLink` para enlazar las tres secciones.
+- `TarjetaJuego` usa `Link` para abrir la ficha del ID de esa tarjeta.
+- Los juegos guardados en Biblioteca también enlazan a su ficha.
+- `DetalleJuego` usa `useNavigate` para el botón que vuelve al Catálogo.
+- `NoEncontrado` permite regresar a Tendencia.
+
+## Por qué se usa HashRouter
+
+GitHub Pages sirve archivos estáticos. Con HashRouter, una dirección como
+`https://dam-citm-26.github.io/playlog/#/catalogo` solicita al servidor
+`/playlog/`; React Router interpreta después `/catalogo` en el navegador.
+Así se puede abrir o recargar una ficha sin pedir a Pages un archivo que
+no existe en el servidor.
+
+La parte `/playlog/` es la base de publicación de Vite. Los enlaces de
+React siguen usando `/catalogo`, `/biblioteca` y `/juego/:id`, sin añadir
+esa base ni escribir `#` a mano.
 
 ## Casos que comprobar
 
-1. En `/` se muestran las tarjetas del Sprint 1 con dos columnas en movil.
-2. Pulsar una tarjeta abre `/juego/1` y permite volver.
-3. `/juego/99999` muestra No encontrado, no una pantalla en blanco.
-4. `/cualquier-ruta` muestra No encontrado.
-5. Las tres pestanas cambian la URL sin recargar la pagina.
-6. El foco es visible y cada enlace/boton tiene texto accesible.
+1. Abrir `#/` y comprobar las dos columnas de tarjetas en móvil.
+2. Pulsar una tarjeta de la API, recargar su dirección `#/juego/ID` y volver.
+3. Abrir la ficha de un ID inexistente y distinguir No encontrado de un fallo
+   de red al pedir los datos.
+4. Abrir `#/ruta-inventada` y volver a Tendencia desde No encontrado.
+5. Cambiar entre las tres pestañas y usar Atrás y Adelante del navegador.
+6. Recargar `#/catalogo` y `#/biblioteca` directamente.
+7. Cambiar el estado de un juego y comprobar que aparece en Biblioteca.
+8. Navegar con Tab y comprobar el foco y los nombres de enlaces y botones.
 
-## Dependencia de la rama de datos
+La URL de producción se confirma al completar el despliegue. Los pasos
+están en [Publicación](publicacion.md).
 
-`Catalogo.jsx` y `DetalleJuego.jsx` usan provisionalmente `JUEGOS`
-para verificar la navegacion. La otra persona reemplazara el acceso
-local por los hooks `useJuegos()` y `useJuego(id)` con `api.js`.
-Solo cuando este integrado se probara un ID inexistente con respuesta 404
-real de la API. No implementar `fetch` en las pantallas.
+## Referencias
 
-**Nota de despliegue:** BrowserRouter funciona con Vite en desarrollo.
-Para publicar en GitHub Pages en el Sprint 3 sera necesario resolver
-las recargas directas de rutas (servidor con fallback o un cambio coordinado
-al modo hash). No se implementa publicacion en Sprint 2.
+- [HashRouter de React Router](https://reactrouter.com/api/declarative-routers/HashRouter).
+- [Vite en GitHub Pages](https://vite.dev/guide/static-deploy.html#github-pages).

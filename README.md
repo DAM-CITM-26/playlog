@@ -29,4 +29,5 @@ Cada tarjeta de Trello es una rama (`s1-vite`, `s1-carpetas`, `s1-datos`…), qu
 ## Enlaces
 
 - Referencia: https://dam-citm-26.github.io/referencias/playlog/
-- App publicada: desde el Sprint 2
+- App prevista para el Sprint 3: https://dam-citm-26.github.io/playlog/#/
+- [Pasos de publicación y comprobación](docs/publicacion.md). La URL estará disponible cuando termine el despliegue en GitHub Pages.
