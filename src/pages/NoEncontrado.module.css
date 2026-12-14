@@ -1,0 +1,35 @@
+.pantalla {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--espacio-4);
+  min-height: 45vh;
+  text-align: center;
+}
+
+.codigo {
+  color: var(--color-acento);
+  font-size: 4.5rem;
+  font-weight: 800;
+}
+
+.mensaje {
+  color: var(--color-texto-suave);
+}
+
+.volver {
+  min-height: 44px;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 18px;
+  color: var(--color-sobre-primario);
+  background: var(--color-primario);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.volver:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}

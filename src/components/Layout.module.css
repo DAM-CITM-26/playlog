@@ -1,0 +1,7 @@
+.contenido {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--espacio-4);
+  padding-bottom: calc(110px + env(safe-area-inset-bottom));
+}

@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom'
+import estilos from './BarraPestanas.module.css'
 
 const PESTANAS = [
   { ruta: '/', texto: 'Tendencia', icono: '\uD83D\uDD25' },
@@ -8,18 +9,18 @@ const PESTANAS = [
 
 export default function BarraPestanas() {
   return (
-    <nav className="barra-pestanas" aria-label="Secciones de Playlog">
+    <nav className={estilos.barra} aria-label="Secciones de Playlog">
       {PESTANAS.map(({ ruta, texto, icono }) => (
         <NavLink
           key={ruta}
           to={ruta}
           end={ruta === '/'}
           className={({ isActive }) =>
-            `pestana${isActive ? ' pestana-activa' : ''}`
+            `${estilos.pestana}${isActive ? ` ${estilos.activa}` : ''}`
           }
         >
-          <span aria-hidden="true">{icono}</span>
-          <span>{texto}</span>
+          <span className={estilos.icono} aria-hidden="true">{icono}</span>
+          <span className={estilos.texto}>{texto}</span>
         </NavLink>
       ))}
     </nav>
