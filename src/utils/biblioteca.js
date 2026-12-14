@@ -30,3 +30,10 @@ export function actualizarEntrada(biblioteca, juego, cambios) {
   //Devolvemos la lista con el juego otra vez, con los cambios puestos encima
   return [...sinElJuego, { ...actual, ...cambios }]
 }
+
+
+//Cuando el usuario pulse "Todos", no flitrara nada
+export function filtrarPorEstado(biblioteca, estado) {
+  if (estado === 'Todos') return biblioteca
+  return biblioteca.filter((entrada) => entrada.estado === estado)
+}
