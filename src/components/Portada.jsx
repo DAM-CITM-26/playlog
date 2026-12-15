@@ -18,7 +18,7 @@ const COLORES = {
 export default function Portada({ juego, className = '' }) {
   return (
     <div
-      className={`portada ${estilos.portada} ${className}`}
+      className={`${estilos.portada} ${className}`}
       style={{
         backgroundColor: COLORES[juego.genero] || '#1A1B33',
       }}

@@ -5,6 +5,7 @@ import Cargando from '../components/Cargando'
 import ErrorCarga from '../components/ErrorCarga'
 import ListaJuegos from '../components/ListaJuegos'
 import SinConexion from '../components/SinConexion'
+import estilos from './Catalogo.module.css'
 
 //La pantalla Catalogo (/catalogo): todos los juegos de freetogame con un buscador arriba
 //Esta pantalla solo pinta: pedir los datos lo hace useJuegos y buscar lo hace buscarJuegos
@@ -26,18 +27,18 @@ export default function Catalogo() {
   //El label esta oculto con la clase "oculto", pero el lector de pantalla si lo lee
   //Si no coincide ninguno, ListaJuegos enseña "Sin resultados."
   return (
-    <section className="stack">
+    <section className={estilos.pantalla}>
       <h2>Catálogo</h2>
-      <label className="oculto" htmlFor="buscar">Buscar juego</label>
+      <label className={estilos.oculto} htmlFor="buscar">Buscar juego</label>
       <input
         id="buscar"
-        className="buscador"
+        className={estilos.buscador}
         type="search"
         placeholder="🔍  Busca en el catálogo"
         value={texto}
         onChange={(evento) => setTexto(evento.target.value)}
       />
-      <p className="card-meta">{encontrados.length} juegos</p>
+      <p className={estilos.contador}>{encontrados.length} juegos</p>
       <ListaJuegos juegos={encontrados} mostrarPuesto={false} vacio="Sin resultados." />
     </section>
   )
