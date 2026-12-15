@@ -9,6 +9,7 @@ import Plataformas from '../components/Plataformas'
 import SinConexion from '../components/SinConexion'
 import NoEncontrado from './NoEncontrado'
 import Chips from '../components/Chips'
+import PanelResena from '../components/PanelResena'
 import { BibliotecaContext } from '../context/biblioteca-context'
 import { ESTADOS } from '../utils/biblioteca'
 
@@ -41,6 +42,12 @@ export default function DetalleJuego() {
           opciones={ESTADOS}
           valor={buscar(juego.id)?.estado ?? ''} //Que boton sale en azul ('' = ninguno)
           onCambio={(estado) => actualizar(juego, { estado })} //Al pulsar, guardamos el juego con ese estado
+        />
+        <PanelResena
+          key={juego.id}
+          titulo={juego.titulo}
+          entrada={buscar(juego.id)}
+          onGuardar={(cambios) => actualizar(juego, cambios)}
         />
       </section>
     </section>
