@@ -1,9 +1,9 @@
-
+import estilos from './Plataformas.module.css'
 export default function Plataformas({ plataformas }) {
   return (
-    <div className="plataformas" aria-label="Plataformas disponibles">
+    <div className={estilos.plataformas} aria-label="Plataformas disponibles">
       {plataformas.map((plataforma) => (
-        <span key={plataforma} className="tag">
+        <span key={plataforma} className={estilos.etiqueta}>
           {plataforma}
         </span>
       ))}
