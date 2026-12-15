@@ -1,4 +1,4 @@
-//Es "la memoria" de la biblioteca de toda la app. Hace 3 cosas:
+//Es la memoria de la biblioteca de toda la app. Hace 3 cosas:
 
 //Guarda la lista de juegos que el usuario ha marcado (Jugado, Jugando o Quiero jugar).
 //Hace que esa lista no se pierda al cerrar la app: la guarda en el navegador (localStorage) cada vez que cambia, y la recupera al volver a abrir.
@@ -32,13 +32,16 @@ export default function BibliotecaProvider({ children }) {
   useEffect(() => {
     localStorage.setItem(CLAVE, JSON.stringify(biblioteca))
   }, [biblioteca])
-
+  //Ese [biblioteca] le dice a React: "ejecuta este efecto cada vez que biblioteca cambie"
+  
   //Lo que pueden usar las pantallas con useContext
   const valor = {
     biblioteca,
     buscar: (juegoId) => buscarEntrada(biblioteca, juegoId),
     actualizar: (juego, cambios) => setBiblioteca((anterior) => actualizarEntrada(anterior, juego, cambios)),
   }
+  //actualizar sirve para cambiar la biblioteca que guarda el Provider. 
+  // Al cambiarla, el Context se la pasa actualizada a todas las pantallas y el useEffect la guarda en localStorage
 
   return (
     <BibliotecaContext.Provider value={valor}>

@@ -6,6 +6,12 @@ import { BibliotecaContext } from '../context/biblioteca-context'
 import { ESTADOS, filtrarPorEstado } from '../utils/biblioteca'
 import estilos from './Biblioteca.module.css'
 
+//Biblioteca.jsx es la pantalla que muestra los juegos guardados. 
+// Coge la lista del Context, guarda el filtro elegido en un useState, 
+// usa filtrarPorEstado para quedarse con los juegos de ese estado y 
+// pinta una fila por juego con un enlace a su ficha. 
+// Si no hay ninguno, enseña el aviso Vacio.
+
 //Cojemos el provider (los juegos que tenemos marcados)
 export default function Biblioteca() {
   const { biblioteca } = useContext(BibliotecaContext)

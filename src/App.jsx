@@ -9,7 +9,7 @@ import Biblioteca from './pages/Biblioteca'
 import DetalleJuego from './pages/DetalleJuego'
 import NoEncontrado from './pages/NoEncontrado'
 
-//BibliotecaProvider envuelve todas las rutas: asi todas las pantallas pueden usar la biblioteca
+//BibliotecaProvider envuelve todas las rutas asi todas las pantallas pueden usar la biblioteca
 export default function App() {
   return (
     <BibliotecaProvider>
