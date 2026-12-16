@@ -3,6 +3,18 @@
   min-width: 0;
 }
 
+.resenaGuardada {
+  margin-bottom: var(--espacio-4);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.estrellasGuardadas {
+  margin-inline-end: var(--espacio-2);
+  color: var(--color-acento);
+  white-space: nowrap;
+}
+
 .abrir,
 .guardar,
 .cancelar {

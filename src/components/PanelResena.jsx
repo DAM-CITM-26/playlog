@@ -18,10 +18,28 @@ export default function PanelResena({ titulo, entrada, onGuardar }) {
     guardar,
   } = useResena(entrada, onGuardar)
 
-  const tieneResena = (entrada?.valoracion ?? 0) > 0 || Boolean(entrada?.resena)
+  // La ficha muestra lo guardado en la biblioteca, no el borrador del formulario.
+  const puntuacionGuardada = entrada?.valoracion ?? 0
+  const textoGuardado = entrada?.resena?.trim() ?? ''
+  const tieneResena = puntuacionGuardada > 0 || textoGuardado !== ''
 
   return (
     <div className={estilos.contenedor}>
+      {tieneResena && (
+        <p className={estilos.resenaGuardada}>
+          {puntuacionGuardada > 0 && (
+            <span
+              className={estilos.estrellasGuardadas}
+              role="img"
+              aria-label={`Tu valoración es de ${puntuacionGuardada} sobre 5`}
+            >
+              {'★'.repeat(puntuacionGuardada)}
+            </span>
+          )}
+          {textoGuardado}
+        </p>
+      )}
+
       <button
         ref={botonRef}
         className={estilos.abrir}
