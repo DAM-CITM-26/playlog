@@ -11,7 +11,8 @@ import { actualizarEntrada, buscarEntrada } from '../utils/biblioteca'
 
 
 //Nombre del cajón del navegador (localStorage) donde guardaremos la lista de juegos marcados
-const CLAVE = 'playlog-biblioteca' //El nombre con el que se guarda en el movil
+//Lleva "v2" porque los id de RAWG no son los de FreeToGame: los juegos guardados antes ya no servirian
+const CLAVE = 'playlog-biblioteca-v2' //El nombre con el que se guarda en el movil
 
 //Lee lo guardado en el movil. La primera vez no hay nada y devuelve una lista vacia
 //Es para que se gurades lo qe hagas con el tiempo

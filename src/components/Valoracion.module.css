@@ -7,8 +7,8 @@
 }
 
 .estrella {
-  color: var(--color-acento);
-  font-size: 1.1rem;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
 }
 
 .maxima {

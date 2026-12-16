@@ -1,0 +1,36 @@
+.fila {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-4);
+  border-radius: var(--radio);
+  color: inherit;
+  text-decoration: none;
+}
+
+.fila:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+.portada {
+  flex: none;
+  width: 72px;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radio);
+  font-size: 1.8rem;
+}
+
+.texto {
+  min-width: 0;
+}
+
+.titulo {
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.detalle {
+  margin-top: var(--espacio-1);
+  color: var(--color-texto-suave);
+  font-size: 0.8rem;
+}

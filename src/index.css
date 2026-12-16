@@ -2,12 +2,13 @@
 :root {
   --color-primario: #026DE1;
   --color-sobre-primario: #FFFFFF;
-  --color-acento: #FF5C7A;
+  --color-acento: #1A82FF;
   --color-fondo: #121212;
-  --color-superficie: #1A1B33;
-  --color-texto: #F2F3F8;
-  --color-texto-suave: #A7A9C2;
-  --color-borde: #2C2E4A;
+  --color-superficie: #1C1C1E;
+  --color-texto: #FFFFFF;
+  --color-texto-suave: #B3B3B8;
+  --color-borde: #3A3A3C;
+  --color-chip: #1A0808;
 
   --fuente: 'Inter', system-ui, -apple-system,
     'Segoe UI', sans-serif;
@@ -57,85 +58,4 @@ button {
 button:focus-visible {
   outline: 2px solid var(--color-acento);
   outline-offset: 3px;
-}
-
-/* Chips: se conservan hasta que Marc los pase a su módulo. */
-.chips {
-  display: flex;
-  align-items: center;
-  gap: var(--espacio-2);
-
-  width: 100%;
-  overflow-x: auto;
-
-  padding: 3px 2px var(--espacio-2);
-
-  scrollbar-width: thin;
-  -webkit-overflow-scrolling: touch;
-}
-
-.chip {
-  flex: 0 0 auto;
-  min-height: 40px;
-
-  padding: 8px 16px;
-
-  border: 1px solid var(--color-borde);
-  border-radius: 999px;
-
-  background-color: var(--color-superficie);
-  color: var(--color-texto);
-
-  font-size: 0.875rem;
-  font-weight: 500;
-
-  cursor: pointer;
-  transition: background-color 0.2s,
-    border-color 0.2s;
-}
-
-.chip:hover {
-  border-color: var(--color-primario);
-}
-
-.chip.activo {
-  background-color: var(--color-primario);
-  border-color: var(--color-primario);
-  color: var(--color-sobre-primario);
-  font-weight: 600;
-}
-
-/* Texto de Biblioteca y SinConexion, pendientes de sus módulos. */
-.card-meta {
-  color: var(--color-texto-suave);
-  font-size: 0.85rem;
-}
-
-/* Estados de carga, error y vacío. */
-.vacio {
-  padding: 40px var(--espacio-4);
-
-  background-color: var(--color-superficie);
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio);
-
-  color: var(--color-texto-suave);
-  text-align: center;
-}
-
-.vacio .icono {
-  margin-bottom: var(--espacio-3);
-  font-size: 2.5rem;
-}
-
-/* Botón de Reintentar de ErrorCarga. */
-.btn {
-  border: none;
-  border-radius: 999px;
-  padding: 10px 18px;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  background: var(--color-primario);
-  color: var(--color-sobre-primario);
 }

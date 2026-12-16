@@ -1,30 +1,21 @@
 import { Link } from 'react-router-dom'
 import Portada from './Portada'
-import Valoracion from './Valoracion'
-import Plataformas from './Plataformas'
 import estilos from './TarjetaJuego.module.css'
 
-//La tarjeta de un juego: portada, titulo, genero, valoracion y plataformas
+//La tarjeta de un juego: la portada con el titulo encima
 //Si conEnlace es true, toda la tarjeta es un enlace a su ficha (/juego/:id)
 export default function TarjetaJuego({ juego, puesto, conEnlace = true }) {
   //Primero montamos la tarjeta y la guardamos en una variable
   //El puesto (#1) solo sale si nos lo pasan (puesto != null)
   const tarjeta = (
     <article className={estilos.tarjeta}>
-      <div className={estilos.portada}>
-        <Portada juego={juego} />
-        {puesto != null && (
-          <span className={estilos.puesto} aria-label={`Puesto ${puesto}`}>
-            #{puesto}
-          </span>
-        )}
-      </div>
-      <div className={estilos.cuerpo}>
-        <h3 className={estilos.titulo}>{juego.titulo}</h3>
-        <p className={estilos.genero}>{juego.genero}</p>
-        <Valoracion valor={juego.valoracionMedia} />
-        <Plataformas plataformas={juego.plataformas} />
-      </div>
+      <Portada juego={juego} className={estilos.portada} />
+      {puesto != null && (
+        <span className={estilos.puesto} aria-label={`Puesto ${puesto}`}>
+          #{puesto}
+        </span>
+      )}
+      <h3 className={estilos.titulo}>{juego.titulo}</h3>
     </article>
   )
 

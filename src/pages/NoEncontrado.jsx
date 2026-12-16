@@ -7,10 +7,10 @@ export default function NoEncontrado({ mensaje = 'La página que buscas no exist
   return (
     <section className={estilos.pantalla} role="status">
       <span className={estilos.codigo} aria-hidden="true">404</span>
-      <h2>No encontrado</h2>
+      <h1>No encontrado</h1>
       <p className={estilos.mensaje}>{mensaje}</p>
       <button className={estilos.volver} type="button" onClick={() => navigate('/')}>
-        Volver a Tendencia
+        Volver a Home
       </button>
     </section>
   )

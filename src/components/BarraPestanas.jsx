@@ -1,10 +1,11 @@
 import { NavLink } from 'react-router-dom'
+import Icono from './Icono'
 import estilos from './BarraPestanas.module.css'
 
 const PESTANAS = [
-  { ruta: '/', texto: 'Tendencia', icono: '\uD83D\uDD25' },
-  { ruta: '/catalogo', texto: 'Cat\u00e1logo', icono: '\uD83C\uDFAE' },
-  { ruta: '/biblioteca', texto: 'Biblioteca', icono: '\uD83D\uDCDA' },
+  { ruta: '/', texto: 'Home', icono: 'inicio' },
+  { ruta: '/catalogo', texto: 'Buscador', icono: 'buscar' },
+  { ruta: '/biblioteca', texto: 'Biblioteca', icono: 'guardado' },
 ]
 
 export default function BarraPestanas() {
@@ -19,7 +20,7 @@ export default function BarraPestanas() {
             `${estilos.pestana}${isActive ? ` ${estilos.activa}` : ''}`
           }
         >
-          <span className={estilos.icono} aria-hidden="true">{icono}</span>
+          <Icono nombre={icono} />
           <span className={estilos.texto}>{texto}</span>
         </NavLink>
       ))}

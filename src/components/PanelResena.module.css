@@ -18,7 +18,8 @@
 }
 
 .abrir {
-  width: 100%;
+  border-color: var(--color-texto);
+  background: var(--color-chip);
 }
 
 .panel {
@@ -89,7 +90,7 @@
   width: 44px;
   height: 44px;
   border-radius: 8px;
-  color: var(--color-acento);
+  color: var(--color-texto);
   font-size: 2rem;
 }
 

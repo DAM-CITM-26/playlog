@@ -9,6 +9,7 @@ export default function Layout() {
       <Cabecera />
       <main className={estilos.contenido}>
         <Outlet />
+        <p className={estilos.fuente}>Datos e imágenes de <a href="https://rawg.io">RAWG</a></p>
       </main>
       <BarraPestanas />
     </>

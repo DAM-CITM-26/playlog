@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { pedirJuegos } from '../data/api' //La funcion de api.js que pide todos los juegos a freetogame
+import { pedirJuegos } from '../data/api' //La funcion de api.js que pide todos los juegos a RAWG
 import { useConexion } from './useConexion' //Nos dice si hay internet o no
 
 
@@ -19,7 +19,7 @@ export function useJuegos(orden) {
 
     async function cargar() { //Es async porque hay que esperar a que conteste internet
       try { //"Intenta hacer esto"
-        const lista = await pedirJuegos(orden) //await = esperamos aqui hasta que freetogame conteste
+        const lista = await pedirJuegos(orden) //await = esperamos aqui hasta que RAWG conteste
         if (!cancelado) {
           setJuegos(lista) //Si seguimos en la pantalla, guardamos los juegos
           setError(null) //Y quitamos el error si venia de un fallo anterior

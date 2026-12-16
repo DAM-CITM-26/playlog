@@ -1,0 +1,32 @@
+.chips {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  width: 100%;
+  overflow-x: auto;
+  padding: 3px 2px var(--espacio-2);
+  scrollbar-width: none;
+}
+
+.chip {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 8px 18px;
+  border: 1px solid var(--color-texto);
+  border-radius: 999px;
+  background-color: var(--color-chip);
+  color: var(--color-texto);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--color-acento);
+}
+
+.activo {
+  border-color: var(--color-acento);
+  background-color: transparent;
+  color: var(--color-acento);
+}

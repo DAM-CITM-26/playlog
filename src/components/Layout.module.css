@@ -3,5 +3,16 @@
   max-width: 720px;
   margin: 0 auto;
   padding: var(--espacio-4);
-  padding-bottom: calc(110px + env(safe-area-inset-bottom));
+  padding-bottom: calc(90px + env(safe-area-inset-bottom));
+}
+
+.fuente {
+  margin-top: var(--espacio-5);
+  color: var(--color-texto-suave);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.fuente a {
+  color: inherit;
 }
