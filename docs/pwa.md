@@ -1,7 +1,7 @@
 # Instalación y apertura sin conexión
 
 Responsable de esta tarea: Jie. Rama: `s3-pwa`.
-Depende de `s3-publicar`.
+Se apoya en [la publicación](publicacion.md) de la rama `s3-publicar2`. Véanse la [PR #22](https://github.com/DAM-CITM-26/playlog/pull/22) y la [PR #29](https://github.com/DAM-CITM-26/playlog/pull/29).
 
 ## Qué aporta
 
@@ -65,23 +65,20 @@ npm run preview
 `npm run dev` no registra el service worker de esta tarea. Para comprobarlo
 hay que usar la previsualización de `dist` o la página publicada.
 
-## Comprobar en el móvil publicado
+## Probar la versión publicada en un móvil
 
-1. Abrir la URL publicada desde el navegador del móvil con conexión.
+1. Abrir [Playlog](https://dam-citm-26.github.io/playlog/#/) desde el navegador del móvil con conexión.
 2. Instalar la app desde la opción que ofrezca ese navegador. En Safari de
    iPhone, usar **Compartir → Añadir a la pantalla de inicio**.
 3. Abrirla desde su icono y recorrer Tendencia, Catálogo, una ficha y Biblioteca.
-4. Guardar un juego, escribir su valoración y reseña cuando la tarea de reseña
-   esté integrada, cerrar la app y abrirla otra vez.
+4. Marcar un juego, elegir las estrellas y escribir una reseña. Guardar, cerrar la app y abrirla otra vez.
 5. Comprobar que siguen el estado del juego, la valoración y la reseña.
 6. Con la interfaz ya almacenada, activar modo avión, cerrar la app y volver
    a abrirla. Debe verse la interfaz y su estado sin conexión.
 7. Entrar en Biblioteca y comprobar que conserva los guardados.
 8. Desactivar modo avión y comprobar la recuperación de los datos de la API.
 
-En el documento del sprint se anotan el dispositivo, el navegador, la fecha,
-la URL y el resultado real, con capturas. Esta lista es un procedimiento;
-no afirma que las pruebas del teléfono ya se hayan hecho.
+Anotar el dispositivo, el navegador, la fecha, la URL y los resultados con capturas en el [registro de pruebas](lighthouse-movil.md) y el capítulo del sprint.
 
 ## Fuentes
 

@@ -1,8 +1,8 @@
 # Pruebas de Jie · Sprint 3
 
-Responsable de revisar, explicar e integrar esta tarea: Jie.
-Archivo: `src/utils/juegos.jie.test.js`.
-Preparado con apoyo de IA; el registro del sprint debe recoger el uso real y las correcciones realizadas.
+Jie · [PR #27](https://github.com/DAM-CITM-26/playlog/pull/27) · [Archivo de pruebas](../src/utils/juegos.jie.test.js)
+
+Las pruebas de `filtrarJuegos` se prepararon con apoyo de IA. La función recibe una lista de juegos y las opciones de plataforma y género y devuelve los que cumplen ambos filtros.
 
 ## Qué comprueban y por qué
 
@@ -13,31 +13,25 @@ Preparado con apoyo de IA; el registro del sprint debe recoger el uso real y las
 | Combinación sin coincidencias | Lista vacía | La pantalla debe poder mostrar su estado vacío. |
 | Lista inicial vacía | Lista vacía, sin error | El filtro debe admitir que no haya juegos. |
 
-Son pruebas de una función pura: los tres juegos del archivo son datos de prueba, no sustituyen los datos de la API en la aplicación.
+Los tres juegos del archivo son ejemplos fijos que permiten probar la función sin depender de la API.
 
-## Dependencia de la tarea de Marc
+## Ejecución
 
-Esta tarea presupone que Marc ya ha integrado la instalación de Vitest en `main`.
-No vuelve a cambiar `package.json` ni `package-lock.json`: así no pisa su configuración.
-Si todavía no está integrado, se puede preparar el archivo, pero su PR debe indicar esa dependencia y esperar a la instalación para ejecutar la prueba.
-
-Con Vitest instalado en el proyecto:
+Vitest figura en las dependencias de desarrollo. Después de instalar las dependencias con `npm ci`, ejecutar desde la raíz del proyecto lo siguiente.
 
 ```bash
 npx vitest run src/utils/juegos.jie.test.js
-npm run lint
-npm run build
 ```
 
-`vitest run` ejecuta la prueba una vez; no queda esperando cambios.
-Con el script `test` que acordéis en el equipo también se puede ejecutar `npm run test -- --run` si el script es `vitest`.
+En PowerShell se puede usar `npx.cmd vitest run src/utils/juegos.jie.test.js`. Para ejecutar todas las pruebas del equipo, usar `npx vitest run`.
 
-## Evidencia para el capítulo del sprint
+## Resultado del 16/12/2026
 
-- Fecha de ejecución local: pendiente.
-- Commit probado: pendiente.
-- Enlace a la PR de Jie: pendiente.
-- Captura o salida de Vitest en el ordenador del equipo: pendiente.
-- Revisión de Marc: pendiente.
+En la comprobación local con Vitest 5.1.2 pasaron los cuatro casos. La función y el fichero de prueba coinciden con la revisión [`fe14cc6`](https://github.com/DAM-CITM-26/playlog/commit/fe14cc68a25dbd8ce022212738bf0020e2b939c3) de `main`.
 
-La referencia de Playlog pide al menos tres pruebas unitarias en total y la guía pide al menos una por persona. Estos cuatro casos cubren la aportación de Jie; Marc también debe aportar y explicar su prueba propia.
+```text
+Test Files  1 passed (1)
+     Tests  4 passed (4)
+```
+
+El resultado corresponde a los filtros de Jie. Las pruebas de otras funciones y las comprobaciones de interfaz se documentan por separado.

@@ -1,12 +1,13 @@
 # Lighthouse, accesibilidad y móvil · Sprint 3
 
-Responsables: Jie y Marc. Esta es la plantilla de recogida de evidencias; no contiene resultados inventados.
-Rama propuesta para la aportación de Jie: `s3-lighthouse-movil`.
+Jie y Marc · [PR #28 · Preparación del registro](https://github.com/DAM-CITM-26/playlog/pull/28)
+
+El despliegue del 16/12/2026 se completó en [GitHub Actions](https://github.com/DAM-CITM-26/playlog/actions/runs/49829922763). Las tablas siguientes quedan reservadas para las mediciones de Lighthouse y las pruebas manuales del equipo.
 
 ## Condiciones de la comprobación
 
-- URL publicada real: pendiente de confirmar en GitHub Pages.
-- Commit de `main` desplegado: pendiente.
+- Aplicación publicada en [GitHub Pages](https://dam-citm-26.github.io/playlog/#/).
+- Versión de referencia desplegada el 16/12/2026 — [`fe14cc6`](https://github.com/DAM-CITM-26/playlog/commit/fe14cc68a25dbd8ce022212738bf0020e2b939c3). Anotar el commit probado si se utiliza otra versión.
 - Fecha: pendiente.
 - Persona que realiza cada prueba: pendiente.
 - Móvil, sistema operativo y navegador: pendiente.
@@ -16,7 +17,7 @@ Lighthouse se ejecuta en la app publicada, con perfil móvil, no en `npm run dev
 
 ## 1. Recorrido de la app publicada
 
-Recorrer Tendencia → Catálogo → ficha de un juego → marcar estado → abrir reseña → puntuar y escribir → Guardar → Biblioteca → volver a la ficha → editar → Cancelar. Probar también una URL desconocida y un ID que no exista.
+Recorrer Tendencia → Catálogo → ficha de un juego → marcar estado → abrir reseña → puntuar y escribir → Guardar → comprobar estrellas y texto debajo de los estados → Biblioteca → volver a la ficha → editar → Cancelar. Probar también una URL desconocida y un ID que no exista.
 
 Usar un ID obtenido del catálogo real; no dar por hecho que el juego `1` existe en FreeToGame.
 
@@ -27,6 +28,7 @@ Usar un ID obtenido del catálogo real; no dar por hecho que el juego `1` existe
 | Catálogo sin resultados | Pendiente | Pendiente |
 | Ficha y estado en Biblioteca | Pendiente | Pendiente |
 | Panel de reseña abierto | Pendiente | Pendiente |
+| Reseña guardada visible en la ficha | Pendiente | Pendiente |
 | Biblioteca filtrada y puntuación guardada | Pendiente | Pendiente |
 | Ruta no encontrada | Pendiente | Pendiente |
 | Juego inexistente | Pendiente | Pendiente |
@@ -84,7 +86,7 @@ Panel de reseña abierto: resultado de accesibilidad y evidencia pendientes.
 
 ## 5. Matriz de usabilidad
 
-Traer las tareas y hallazgos de vuestro Figma (Entregable 3). No se pueden dar por validados sin esa comparación. Para cada fila usar una de estas opciones: **sigue validada**, **validada en este sprint**, **hay que revalidarla** o **hay que validarla** si es nueva.
+Comparar con las tareas y los hallazgos del prototipo de Figma (Entregable 3). Para cada fila usar una de estas opciones: **sigue validada**, **validada en este sprint**, **hay que revalidarla** o **hay que validarla** si es nueva.
 
 | Tarea | Validación | Anotaciones |
 | --- | --- | --- |
@@ -100,4 +102,4 @@ Traer las tareas y hallazgos de vuestro Figma (Entregable 3). No se pueden dar p
 - [ ] Revisión de la otra persona del equipo.
 - [ ] PR de esta tarea enlazada desde Trello.
 
-El archivo preparado no acredita que estas comprobaciones se hayan realizado. Completarlo con resultados observados antes de marcar la tarjeta Done.
+Cerrar la tarea de comprobaciones cuando el capítulo recoja las mediciones, las capturas y las incidencias observadas.
