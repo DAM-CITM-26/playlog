@@ -1,13 +1,12 @@
 # Publicación de Playlog
 
-Responsable de esta tarea: Jie. Rama: `s3-publicar`.
+Responsable de esta tarea: Jie. Rama `s3-publicar2`. [Configuración inicial](https://github.com/DAM-CITM-26/playlog/pull/21) y [corrección del workflow y del service worker](https://github.com/DAM-CITM-26/playlog/pull/29).
 
 ## Qué hace la configuración
 
-La aplicación se prepara para el repositorio `DAM-CITM-26/playlog`.
-Su dirección prevista, una vez que termine el despliegue, es:
+[Abrir Playlog en GitHub Pages](https://dam-citm-26.github.io/playlog/#/).
 
-<https://dam-citm-26.github.io/playlog/#/>
+El 16/12/2026, la [ejecución de GitHub Actions](https://github.com/DAM-CITM-26/playlog/actions/runs/49829922763) del commit [`fe14cc6`](https://github.com/DAM-CITM-26/playlog/commit/fe14cc68a25dbd8ce022212738bf0020e2b939c3) terminó con éxito en los trabajos `comprobar` y `publicar`.
 
 `base: '/playlog/'` indica a Vite dónde están los archivos publicados.
 `HashRouter` conserva las rutas de React detrás de `#`: por ejemplo,
@@ -16,9 +15,9 @@ Su dirección prevista, una vez que termine el despliegue, es:
 sus rutas internas (`/catalogo`, `/biblioteca`, etc.). No se añade
 `/playlog/` a cada enlace.
 
-El workflow revisa el código y compila los PR dirigidos a `main`.
-Cuando se integra un PR en `main`, también publica la carpeta `dist`.
-Las ramas de trabajo no se publican automáticamente.
+El [workflow](../.github/workflows/publicar.yml) usa Node.js 22 en Ubuntu. Para las PR dirigidas a `main` ejecuta `npm ci`, `npm run lint` y `npm run build`. El paso `postbuild` llama a [generar-service-worker.mjs](../scripts/generar-service-worker.mjs) para crear `dist/sw.js`. Las pruebas de Vitest se ejecutan por separado.
+
+Cuando se integra un cambio en `main`, el workflow sube `dist/` y publica su contenido en Pages. También admite una ejecución manual sobre `main`.
 
 ## Activar Pages una vez
 
@@ -26,7 +25,7 @@ Las ramas de trabajo no se publican automáticamente.
 2. Entrar en **Settings → Pages → Build and deployment**.
 3. En **Source**, seleccionar **GitHub Actions**. Si no se puede cambiar,
    debe hacerlo una persona con permiso para administrar el repositorio.
-4. Integrar el PR después de la revisión de Marc.
+4. Integrar la PR después de la revisión de la otra persona del equipo.
 5. Comprobar que **Actions → Comprobar y publicar Playlog** termina en verde.
 6. Abrir la dirección indicada por el trabajo `publicar`.
 
@@ -55,10 +54,7 @@ En desarrollo, usar también la ruta `/playlog/` que muestra Vite.
 - Comprobar que los archivos CSS, JavaScript e iconos no devuelven 404.
 - Comprobar que la API responde desde la dirección publicada.
 
-Estas comprobaciones se marcan como realizadas cuando se prueben en la URL
-real. Preparar el workflow no demuestra que el despliegue ya haya terminado.
-
-La instalación y la apertura sin conexión se añaden en la tarea `s3-pwa`.
+Registrar las comprobaciones en [Lighthouse y móvil](lighthouse-movil.md). La [guía de instalación](pwa.md) explica cómo probar la apertura sin conexión.
 
 ## Fuentes de la configuración
 

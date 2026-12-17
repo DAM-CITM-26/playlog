@@ -17,13 +17,12 @@ pantalla correspondiente a la ruta.
 | `/` | `#/` | `Tendencia.jsx` | Usa `useJuegos('popularity')`, filtros y ranking de los juegos de la API |
 | `/catalogo` | `#/catalogo` | `Catalogo.jsx` | Usa `useJuegos()` y filtra los juegos cargados con el buscador |
 | `/biblioteca` | `#/biblioteca` | `Biblioteca.jsx` | Lee el Context y filtra los guardados por Jugado, Jugando o Quiero jugar |
-| `/juego/:id` | `#/juego/:id` | `DetalleJuego.jsx` | Lee el ID con `useParams()`, pide el juego con `useJuego(id)` y permite cambiar su estado en la biblioteca |
+| `/juego/:id` | `#/juego/:id` | `DetalleJuego.jsx` | Lee el ID con `useParams()`, pide el juego con `useJuego(id)` y permite cambiar el estado, consultar la reseña guardada y editarla |
 | `*` | Cualquier ruta desconocida detrás de `#` | `NoEncontrado.jsx` | Muestra 404 y permite volver a Tendencia |
 
 Tendencia, Catálogo y la ficha contemplan carga, fallo de petición y falta
 de conexión. Si la API indica que un juego no existe, la ficha también
-muestra `NoEncontrado`. Las pantallas no hacen `fetch`: la comunicación
-con FreeToGame está en `src/data/api.js` y en los hooks.
+muestra `NoEncontrado`. Las pantallas acceden a FreeToGame mediante los hooks y las funciones de `src/data/api.js`.
 
 ## Navegación entre pantallas
 
@@ -33,6 +32,10 @@ con FreeToGame está en `src/data/api.js` y en los hooks.
 - Los juegos guardados en Biblioteca también enlazan a su ficha.
 - `DetalleJuego` usa `useNavigate` para el botón que vuelve al Catálogo.
 - `NoEncontrado` permite regresar a Tendencia.
+
+## Reseñas dentro de la ficha
+
+El botón **Escribir reseña** abre un diálogo en la propia ficha. Guardar o cancelar mantiene la dirección `#/juego/:id`. Si hay una puntuación o un comentario guardado, se muestran debajo de los chips y el botón pasa a llamarse **Editar reseña**. El panel no necesita una ruta adicional.
 
 ## Por qué se usa HashRouter
 
@@ -57,9 +60,9 @@ esa base ni escribir `#` a mano.
 6. Recargar `#/catalogo` y `#/biblioteca` directamente.
 7. Cambiar el estado de un juego y comprobar que aparece en Biblioteca.
 8. Navegar con Tab y comprobar el foco y los nombres de enlaces y botones.
+9. Guardar una reseña, volver desde Biblioteca y comprobar que la ficha muestra lo guardado. Editar y cancelar sin cambiar la dirección.
 
-La URL de producción se confirma al completar el despliegue. Los pasos
-están en [Publicación](publicacion.md).
+[Aplicación en GitHub Pages](https://dam-citm-26.github.io/playlog/#/) · [Publicación](publicacion.md) · [Panel de reseña](resena.md)
 
 ## Referencias
 

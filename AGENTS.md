@@ -1,52 +1,39 @@
-# AGENTS.md - Playlog
+# AGENTS.md · Playlog
 
-## Proyecto
+Proyecto de Marc y Jie (equipo Chicharrón, DAM 2026–27). Aplicación React con Vite, diseño Mobile First y tema oscuro. Consultar el [README](README.md) y la [referencia](https://dam-citm-26.github.io/referencias/playlog/#/) antes de cambiar una pantalla.
 
-App Playlog (React + Vite). Referencia: https://dam-citm-26.github.io/referencias/playlog/
-Diseño Mobile First y tema oscuro. Equipo de dos personas: navegación y datos.
+## Alcance del Sprint 3
 
-## Estado y alcance
+- Conservar Tendencia, los filtros combinados, el ranking y las dos tarjetas por fila en móvil.
+- Mantener Catálogo, búsqueda, ficha por ID, pestañas y página 404. Distinguir carga, error con reintento, falta de conexión y ausencia de resultados.
+- Compartir los juegos guardados entre la ficha y Biblioteca. Conservar estado, estrellas y texto al cerrar y volver a abrir la aplicación.
+- Mantener la publicación en GitHub Pages y la instalación como PWA. Tras la demo, limitar los cambios a correcciones y documentación del alcance acordado.
 
-- Sprint 1: terminado. Tendencia, filtros, ranking, tarjetas y CSS Mobile First.
-- Sprint 2: rutas con React Router, barra de pestañas, ficha por ID,
-  ruta no encontrada, datos de API, carga, error y reintento.
-- No anticipar persistencia, Context, localStorage ni publicación de Sprint 3.
+## Reparto de trabajo
 
-## Responsabilidades
+| Persona | Áreas |
+| --- | --- |
+| Marc | API, adaptación de datos, hooks de consulta, Context, guardado, estados y filtros de Biblioteca. |
+| Jie | Navegación, ficha y panel de reseña, estilos de navegación, tarjetas y pantallas, publicación, PWA y pruebas de filtros. |
+| Ambos | Revisar las PR de la otra persona, probar la aplicación y documentar los resultados. Cada persona aporta al menos una prueba unitaria de una función pura. |
 
-- Navegación: App.jsx, main.jsx, Layout, BarraPestanas, NoEncontrado,
-  rutas, enlaces, docs/rutas.md y esta guía.
-- Datos: src/data/api.js, src/hooks/useJuegos.js, src/hooks/useJuego.js,
-  adaptación de datos, estados de red, documentación de datos.
-- Integración: conectar DetalleJuego y Catalogo a hooks sin reemplazar
-  el trabajo de la otra persona por código duplicado.
+Coordinar los cambios de `DetalleJuego.jsx` y de los estilos compartidos. Revisar el estado de la rama antes de editar y conservar los cambios ajenos.
 
-## Arquitectura y reglas
+## Organización del código
 
-- `src/components/`: presentación por props, sin fetch ni efectos.
-- `src/pages/`: pantallas que componen componentes y hooks.
-- `src/hooks/`: estado y efectos (incluidos filtros del Sprint 1).
-- `src/utils/`: funciones puras.
-- `src/data/api.js`: único acceso a la API mediante fetch.
-- `src/App.jsx`: Routes y Route, con layout compartido y Outlet.
-- Usar Link, NavLink, useNavigate, useParams; nunca cambiar el DOM a mano.
-- `useEffect` solo para sincronizar con elementos externos; limpiar efectos.
-- Accesibilidad: nombres en enlaces y botones, foco visible.
-- Una tarea Trello = una rama + un PR revisado por la otra persona.
+- Componentes y pantallas en PascalCase, con el mismo nombre que su archivo. Variables, funciones y hooks en camelCase. Mantener el español y las convenciones del código existente.
+- En `src/main.jsx`, conservar `HashRouter`. En `src/App.jsx`, mantener las rutas dentro de `BibliotecaProvider`. Usar `Layout` y `Outlet` para compartir la cabecera y las pestañas. En los enlaces internos usar rutas como `/biblioteca`.
+- Centralizar las peticiones a FreeToGame en `src/data/api.js`. Gestionar la carga, los errores y la conexión en `src/hooks/`. Usar datos ficticios únicamente para pruebas.
+- Mantener las operaciones puras en `src/utils/`. Al actualizar la Biblioteca, conservar los campos sin cambios, evitar entradas duplicadas y devolver una lista nueva.
+- Leer y escribir la clave `playlog-biblioteca` desde `BibliotecaProvider`. Mantener el borrador en `useResena` hasta guardar. Al cancelar o pulsar Escape, conservar la reseña anterior.
+- Crear un fichero `Nombre.module.css` para los estilos propios de cada componente. Mantener las variables y reglas comunes en `src/index.css`. Antes de retirar una clase global, buscar todos sus usos.
+- Mantener etiquetas accesibles, foco visible, navegación por teclado y controles táctiles. Al cerrar el diálogo, devolver el foco al botón que lo abrió.
+- Conservar la base `/playlog/` de Vite. El build genera el service worker a partir de `scripts/`. No editar ni subir `dist/`. La caché guarda la interfaz y excluye las respuestas de la API.
 
-## Integración pendiente
+## Antes de integrar un cambio
 
-En esta entrega de navegación, Catalogo y DetalleJuego usan provisionalmente
-`src/data/juegos.js`. El responsable de datos debe reemplazar esa fuente
-por `useJuegos()` y `useJuego(id)` cuando se integre la API.
-`src/pages/Biblioteca.jsx` es provisional: el contenido depende del sprint.
-La versión final del Sprint 2 no debe depender de datos fijos del ejemplo.
-
-## Comprobaciones antes de cada PR
-
-1. `npm install` tras añadir dependencias.
-2. `npm run lint` y `npm run build`.
-3. Verificar `/`, `/catalogo`, `/juego/1`, `/juego/99999`, `/ruta-inventada`.
-4. Probar enlaces, pestañas, atrás y pantalla móvil de Chrome.
-5. Tras integrar la API, verificar carga, error, reintento y estado vacío.
-6. Actualizar README.md, docs/componentes.md, docs/datos.md y docs/rutas.md.
+1. Usar una tarjeta de Trello con persona y descripción. Crear una rama con el nombre de la tarea en minúsculas, sin tildes y con guiones.
+2. Instalar las dependencias con `npm ci` en una copia limpia. Ejecutar `npm run lint`, `npx vitest run` y `npm run build`. Comprobar la generación de `dist/sw.js` si cambia la publicación.
+3. Probar el recorrido afectado, incluida la vista móvil. Para datos guardados, comprobar que editar y cancelar conserva el contenido y que recargar mantiene la entrada correcta.
+4. Actualizar la documentación afectada. Registrar el apoyo de IA, qué se revisó y qué se corrigió en el capítulo del sprint. Documentar únicamente resultados observados.
+5. Enlazar la PR en Trello y mover la tarjeta a **To Code Review**. Pedir la revisión de la otra persona. Al integrar en `main`, moverla a **Done**.
