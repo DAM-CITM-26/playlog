@@ -2,32 +2,50 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--espacio-4);
+  gap: var(--espacio-3);
 }
 
-.descripcion {
-  color: var(--color-texto-suave);
+.volver,
+.leerMas {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-texto);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.leerMas {
+  color: var(--color-acento);
 }
 
 .portada {
-  max-width: 720px;
   border-radius: var(--radio);
 }
 
-.volver {
-  min-height: 44px;
-  border: 0;
-  border-radius: 9px;
-  padding: 12px 18px;
-  color: var(--color-sobre-primario);
-  background: var(--color-primario);
-  cursor: pointer;
-  font-weight: 600;
+.titulo {
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
 }
 
-.volver:focus-visible {
-  outline: 2px solid var(--color-acento);
-  outline-offset: 3px;
+.genero {
+  color: var(--color-texto-suave);
+  font-size: 0.875rem;
+}
+
+/* pre-line respeta los saltos de linea que trae el texto de RAWG */
+.descripcion {
+  font-size: 0.9rem;
+  white-space: pre-line;
+}
+
+/* Solo se ven las 5 primeras lineas, hasta pulsar "Leer más" */
+.recortada {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
 }
 
 .biblioteca {
@@ -36,12 +54,9 @@
   gap: var(--espacio-3);
   width: 100%;
   min-width: 0;
-  padding: var(--espacio-4);
-  background: var(--color-superficie);
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio);
+  margin-top: var(--espacio-3);
 }
 
-.biblioteca h3 {
+.biblioteca h2 {
   font-size: 1rem;
 }

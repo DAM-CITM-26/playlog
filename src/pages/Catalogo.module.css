@@ -4,20 +4,47 @@
   gap: var(--espacio-4);
 }
 
-.buscador {
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 12px;
-  border: 1px solid var(--color-borde);
+.barra {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+/* La caja blanca: dentro van el input y la lupa */
+.caja {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  padding: 0 14px;
   border-radius: var(--radio);
-  background: var(--color-superficie);
-  color: var(--color-texto);
+  background: #ffffff;
+  color: #121212;
+}
+
+.caja:focus-within {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+.buscador {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
   font: inherit;
 }
 
-.buscador:focus-visible {
-  outline: 2px solid var(--color-acento);
-  outline-offset: 3px;
+.cancelar {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--color-texto);
+  font-size: 0.875rem;
+  cursor: pointer;
 }
 
 .oculto {
@@ -25,10 +52,52 @@
   width: 1px;
   height: 1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
 }
 
 .contador {
   color: var(--color-texto-suave);
   font-size: 0.85rem;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.baldosas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espacio-3);
+}
+
+.baldosa {
+  position: relative;
+  aspect-ratio: 7 / 5;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* La imagen va detras y oscurecida, para que se lea el nombre del genero */
+.baldosa img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.45);
+}
+
+.baldosa span {
+  position: relative;
 }

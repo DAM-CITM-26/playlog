@@ -1,4 +1,4 @@
-import { useContext } from 'react'
+import { useContext, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useJuego } from '../hooks/useJuego' //Nuestro hook que pide un juego por su id
 import Cargando from '../components/Cargando'
@@ -20,6 +20,7 @@ export default function DetalleJuego() {
   const navigate = useNavigate() //Para el boton de volver
   const { juego, cargando, error, noExiste, sinConexion, reintentar } = useJuego(id) //Pedimos ese juego a la api
   const { buscar, actualizar } = useContext(BibliotecaContext) //La biblioteca, del Context (antes de los return)
+  const [completa, setCompleta] = useState(false) //Si se ve toda la descripcion o solo el principio
 
   if (sinConexion) return <SinConexion />
   if (cargando) return <Cargando texto="Cargando el juego…" />
@@ -29,16 +30,29 @@ export default function DetalleJuego() {
   return (
     <section className={estilos.pantalla}>
       <button className={estilos.volver} type="button" onClick={() => navigate('/catalogo')}>
-        <span aria-hidden="true">←</span> Volver al catálogo
+        <span aria-hidden="true">←</span> Volver al buscador
       </button>
       <Portada juego={juego} className={estilos.portada} />
-      <h2>{juego.titulo}</h2>
-      <p className={estilos.descripcion}>{juego.descripcion}</p>
-      <Valoracion valor={juego.valoracionMedia} />
+      <h1 className={estilos.titulo}>{juego.titulo}</h1>
+      <p className={estilos.genero}>{juego.genero}</p>
       <Plataformas plataformas={juego.plataformas} />
+      <p className={completa ? estilos.descripcion : `${estilos.descripcion} ${estilos.recortada}`}>
+        {juego.descripcion}
+      </p>
+      {juego.descripcion.length > 250 && (
+        <button
+          className={estilos.leerMas}
+          type="button"
+          aria-expanded={completa}
+          onClick={() => setCompleta(!completa)}
+        >
+          {completa ? 'Leer menos' : 'Leer más'}
+        </button>
+      )}
+      <Valoracion valor={juego.valoracionMedia} />
 
       <section className={estilos.biblioteca}>
-        <h3>En mi biblioteca</h3>
+        <h2>En mi biblioteca</h2>
         <Chips
           opciones={ESTADOS}
           valor={buscar(juego.id)?.estado ?? ''} //Que boton sale en azul ('' = ninguno)

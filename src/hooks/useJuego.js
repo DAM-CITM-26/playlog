@@ -18,7 +18,7 @@ export function useJuego(id) {
 
     async function cargar() {
       try {
-        const encontrado = await pedirJuego(id) //Esperamos a freetogame. Si el juego no existe nos llega null
+        const encontrado = await pedirJuego(id) //Esperamos a RAWG. Si el juego no existe nos llega null
         if (!cancelado) {
           setJuego(encontrado) //Guardamos lo que llegue (el juego o null)
           setError(null) //Y quitamos el error si venia de un fallo anterior

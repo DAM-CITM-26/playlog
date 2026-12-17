@@ -18,6 +18,8 @@ export function actualizarEntrada(biblioteca, juego, cambios) {
       juegoId: juego.id,
       titulo: juego.titulo,
       genero: juego.genero,
+      imagen: juego.imagen,
+      plataformas: juego.plataformas,
       estado: 'Quiero jugar',
       valoracion: 0,
       resena: '',
@@ -36,4 +38,10 @@ export function actualizarEntrada(biblioteca, juego, cambios) {
 export function filtrarPorEstado(biblioteca, estado) {
   if (estado === 'Todos') return biblioteca
   return biblioteca.filter((entrada) => entrada.estado === estado)
+}
+
+//Los ultimos juegos que he tocado, del mas nuevo al mas viejo (para "Recientes" en la Home)
+//actualizarEntrada siempre deja el ultimo al final de la lista, por eso cogemos el final y le damos la vuelta
+export function recientes(biblioteca, cantidad) {
+  return biblioteca.slice(-cantidad).reverse()
 }

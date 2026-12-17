@@ -2,11 +2,11 @@
 
 [**Abrir Playlog**](https://dam-citm-26.github.io/playlog/#/) · [Referencia de clase](https://dam-citm-26.github.io/referencias/playlog/#/)
 
-Playlog es una aplicación para descubrir videojuegos gratuitos y llevar una biblioteca personal. La desarrollamos Marc y Jie, del equipo Chicharrón, con React y Vite para DAM 2026–27.
+Playlog es una aplicación para descubrir videojuegos y llevar una biblioteca personal. La desarrollamos Marc y Jie, del equipo Chicharrón, con React y Vite para DAM 2026–27.
 
 ## Cómo usar Playlog
 
-1. En **Tendencia**, combina los filtros de plataforma y género para ver hasta diez juegos por orden de popularidad. En **Catálogo** puedes buscar un título.
+1. En **Home** ves tus últimos juegos guardados y los diez más populares. En **Buscador** puedes elegir un género, filtrar por plataforma o buscar cualquier juego de RAWG.
 2. Abre la ficha de un juego y marca **Jugado**, **Jugando** o **Quiero jugar**.
 3. Pulsa **Escribir reseña**. Puedes elegir de una a cinco estrellas, escribir un comentario o hacer ambas cosas. Al guardar, la reseña aparece debajo de los estados.
 4. En **Biblioteca**, filtra por estado y pulsa un título para volver a la ficha. Si editas la reseña y cancelas, se conserva la versión guardada.
@@ -17,11 +17,17 @@ La biblioteca se guarda en el navegador de ese dispositivo. Borrar los datos del
 
 Abre [Playlog](https://dam-citm-26.github.io/playlog/#/) con conexión. Usa la opción de instalación del navegador. En Safari para iPhone, abre **Compartir → Añadir a la pantalla de inicio**. Abre la aplicación desde el icono con conexión la primera vez.
 
-Cuando el service worker haya guardado los archivos, podrás abrir la interfaz y consultar la Biblioteca sin red. Tendencia, Catálogo y las fichas necesitan conexión para pedir los datos a FreeToGame.
+Cuando el service worker haya guardado los archivos, podrás abrir la interfaz y consultar la Biblioteca sin red. Home, Buscador y las fichas necesitan conexión para pedir los datos a RAWG.
 
 ## Ejecutar en local
 
-Usamos Node.js 22 en GitHub Actions. Desde la raíz del proyecto, con Node.js y npm instalados, ejecuta lo siguiente.
+Usamos Node.js 22 en GitHub Actions. Los juegos vienen de [RAWG](https://rawg.io), que pide una clave gratuita ([rawg.io/apidocs](https://rawg.io/apidocs)). Guárdala en un archivo `.env.local` en la raíz, que no se sube al repositorio:
+
+```bash
+VITE_RAWG_KEY=tu-clave
+```
+
+Desde la raíz del proyecto, con Node.js y npm instalados, ejecuta lo siguiente.
 
 ```bash
 npm ci
@@ -43,11 +49,11 @@ En PowerShell, si la política de scripts bloquea `npx.ps1` o `npm.ps1`, usa `np
 
 | Carpeta | Contenido |
 | --- | --- |
-| `src/pages/` | Tendencia, Catálogo, Biblioteca, ficha y página 404. |
+| `src/pages/` | Home (`Tendencia.jsx`), Buscador (`Catalogo.jsx`), Biblioteca, ficha y página 404. |
 | `src/components/` | Navegación, tarjetas, filtros, avisos y panel de reseña. |
 | `src/context/` | Estado compartido de la biblioteca y persistencia en localStorage. |
 | `src/hooks/` | Peticiones, estado de conexión y borrador de reseña. |
-| `src/data/` | Acceso a la API de FreeToGame. |
+| `src/data/` | Acceso a la API de RAWG. |
 | `src/utils/` | Adaptación de datos, filtros, búsqueda, operaciones de biblioteca y pruebas. |
 | `public/` | Manifest, iconos y favicon. |
 | `scripts/` | Plantilla y generador del service worker. |

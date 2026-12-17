@@ -35,10 +35,10 @@ instalada y abrirla de nuevo cuando termine la instalación de esa versión.
 
 Hay que abrir la aplicación al menos una vez con conexión y esperar a que el
 service worker termine de instalarse. Después puede abrirse su interfaz sin
-red. Tendencia, Catálogo y la ficha mantienen su estado `SinConexion`; la
+red. Home, Buscador y la ficha mantienen su estado `SinConexion`; la
 Biblioteca puede mostrar los datos que ya están guardados en el dispositivo.
 
-El service worker no guarda respuestas de FreeToGame ni modifica los hooks.
+El service worker no guarda respuestas de RAWG ni modifica los hooks.
 Los guardados y las reseñas siguen siendo responsabilidad del Context y de
 `localStorage`, que ya están en el proyecto. La caché de la interfaz y los
 datos personales de la biblioteca son dos almacenamientos distintos.
@@ -70,7 +70,7 @@ hay que usar la previsualización de `dist` o la página publicada.
 1. Abrir [Playlog](https://dam-citm-26.github.io/playlog/#/) desde el navegador del móvil con conexión.
 2. Instalar la app desde la opción que ofrezca ese navegador. En Safari de
    iPhone, usar **Compartir → Añadir a la pantalla de inicio**.
-3. Abrirla desde su icono y recorrer Tendencia, Catálogo, una ficha y Biblioteca.
+3. Abrirla desde su icono y recorrer Home, Buscador, una ficha y Biblioteca.
 4. Marcar un juego, elegir las estrellas y escribir una reseña. Guardar, cerrar la app y abrirla otra vez.
 5. Comprobar que siguen el estado del juego, la valoración y la reseña.
 6. Con la interfaz ya almacenada, activar modo avión, cerrar la app y volver

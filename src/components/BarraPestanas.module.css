@@ -6,48 +6,45 @@
   z-index: 20;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--color-borde);
-  background: var(--color-superficie);
-  padding: 6px max(8px, calc((100% - 720px) / 2));
-  padding-bottom: max(6px, env(safe-area-inset-bottom));
+  background: var(--color-fondo);
+  padding: 8px max(16px, calc((100% - 720px) / 2));
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+
+/* La linea clara de encima, que no llega a los bordes */
+.barra::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: max(16px, calc((100% - 720px) / 2));
+  right: max(16px, calc((100% - 720px) / 2));
+  height: 1px;
+  background: var(--color-texto-suave);
 }
 
 .pestana {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
   min-height: 52px;
   border-radius: 9px;
   color: var(--color-texto-suave);
-  text-decoration: none;
-  font-size: 0.75rem;
-  font-weight: 600;
 }
 
 .pestana:focus-visible {
   outline: 2px solid var(--color-acento);
-  outline-offset: 3px;
-}
-
-.icono {
-  font-size: 1.15rem;
+  outline-offset: -2px;
 }
 
 .activa {
-  color: var(--color-sobre-primario);
-  background: var(--color-primario);
+  color: var(--color-acento);
 }
 
-.activa .texto {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
-
-@media (min-width: 600px) {
-  .pestana {
-    font-size: 0.875rem;
-  }
+/* El nombre no se ve, pero el lector de pantalla lo lee */
+.texto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }

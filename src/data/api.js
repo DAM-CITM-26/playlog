@@ -1,38 +1,54 @@
 import { adaptarJuego, ponerTendencia } from '../utils/juegos'
 
-//Hablamos con iternet, usaremos la basde de freetogame
-const URL_API = 'https://www.freetogame.com/api'
+//Hablamos con internet: los juegos vienen de RAWG (https://rawg.io/apidocs)
+const URL_API = 'https://api.rawg.io/api'
+
+//La clave no se escribe aqui: en local sale de .env.local y en GitHub Pages del secret VITE_RAWG_KEY
+const CLAVE = import.meta.env.VITE_RAWG_KEY
 
 //cache: 'no-store' = el navegador no guarda ni reutiliza la respuesta: cada vez se pide a la api de verdad
-//Sin esto, freetogame dice que sus respuestas valen 24 horas (Cache-Control: max-age=86400) y el navegador
-//las reutilizaba sin conectarse: sin internet seguian saliendo las fichas ya visitadas y las demas no
+//Asi, sin internet no salen juegos "viejos"
 const SIN_CACHE = { cache: 'no-store' }
 
-//Si le pasamos orden = 'popularity', freetogame nos los da de mas a menos popular (para Tendencia)
-export async function pedirJuegos(orden) { //Funcion para conectar con internet
-  const direccion = orden ? `${URL_API}/games?sort-by=${orden}` : `${URL_API}/games` //Con orden o sin orden
-  const respuesta = await fetch(direccion, SIN_CACHE) //Hacemos la peticion a freetogame
+//RAWG da los juegos por paginas. Pedimos 40 por pagina, de mas a menos populares (ordering=-added)
+async function pedirPagina(pagina) {
+  const respuesta = await fetch(`${URL_API}/games?key=${CLAVE}&ordering=-added&page_size=40&page=${pagina}`, SIN_CACHE)
   if (!respuesta.ok) {
     throw new Error('No se han podido cargar los juegos.') //if si hay un error
   }
-  const datos = await respuesta.json() //convierte el texto que ha llegado en una lista de objetos de JavaScript
-  const juegos = datos.map(adaptarJuego)
+  const datos = await respuesta.json() //convierte el texto que ha llegado en un objeto de JavaScript
+  return datos.results //La lista de juegos viene dentro de "results"
+}
+
+//Con orden = 'popularity' (Home) basta la pagina 1. Sin orden (Buscador) pedimos 3 paginas: 120 juegos
+export async function pedirJuegos(orden) {
+  const paginas = orden === 'popularity' ? [1] : [1, 2, 3]
+  const listas = await Promise.all(paginas.map(pedirPagina)) //Promise.all pide todas a la vez y espera a que lleguen
+  const juegos = listas.flat().map(adaptarJuego) //.flat() junta las paginas en una sola lista
   return orden === 'popularity' ? ponerTendencia(juegos) : juegos //Si es la lista de populares, les ponemos su tendencia
 }
 
-//.map(adaptarJuego) pasa cada juego por adaptarJuego (juegos.js) y crea una lista nueva con el resultado:
+//Busca en todo RAWG por el titulo (lo usa el Buscador, con useBusqueda)
+//encodeURIComponent prepara el texto para ir en una direccion: "elden ring" -> "elden%20ring"
+export async function pedirBusqueda(texto) {
+  const respuesta = await fetch(`${URL_API}/games?key=${CLAVE}&search=${encodeURIComponent(texto)}&search_precise=true&page_size=40`, SIN_CACHE)
+  if (!respuesta.ok) {
+    throw new Error('No se ha podido buscar.')
+  }
+  const datos = await respuesta.json()
+  return datos.results
+    .sort((a, b) => b.added - a.added) //added = cuanta gente lo tiene: los mas conocidos, primero
+    .map(adaptarJuego)
+}
 
-//[{ id: 540, titulo: "Overwatch 2", genero: "Shooter", plataformas: ["PC (Windows)"], descripcion: "...", imagen: "..." }, ...]
-
-//Pide UN solo juego a freetogame, por su id (lo usa la ficha /juego/:id)
+//Pide UN solo juego por su id (lo usa la ficha /juego/:id)
 //Si el juego no existe devolvemos null, y la ficha enseñara "no encontrado"
 export async function pedirJuego(id) {
-  const respuesta = await fetch(`${URL_API}/game?id=${id}`, SIN_CACHE) //Ej: si id es 517 pide https://www.freetogame.com/api/game?id=517
+  const respuesta = await fetch(`${URL_API}/games/${id}?key=${CLAVE}`, SIN_CACHE)
   if (respuesta.status === 404) return null //404 quiere decir que ese juego no existe
   if (!respuesta.ok) {
     throw new Error('No se ha podido cargar el juego.') //Cualquier otro fallo (servidor caido...) lo tratamos como error
   }
-  const datos = await respuesta.json() //La respuesta llega como texto, la pasamos a un objeto de JavaScript
-  if (datos.status === 0) return null //Freetogame a veces dice que no existe asi, con status 0
+  const datos = await respuesta.json()
   return adaptarJuego(datos) //Lo pasamos a nuestro modelo (titulo, genero...) igual que con la lista
 }
