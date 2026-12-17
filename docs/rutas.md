@@ -14,24 +14,24 @@ pantalla correspondiente a la ruta.
 
 | Ruta interna | Dirección dentro de la app | Pantalla | Funcionamiento |
 |---|---|---|---|
-| `/` | `#/` | `Tendencia.jsx` | Usa `useJuegos('popularity')`, filtros y ranking de los juegos de la API |
-| `/catalogo` | `#/catalogo` | `Catalogo.jsx` | Usa `useJuegos()` y filtra los juegos cargados con el buscador |
+| `/` | `#/` | `Tendencia.jsx` | Home: Recientes de la biblioteca y ranking de los diez juegos más populares de la API |
+| `/catalogo` | `#/catalogo` | `Catalogo.jsx` | Buscador: baldosas de género, chips de plataforma y búsqueda en todo RAWG con `useBusqueda` |
 | `/biblioteca` | `#/biblioteca` | `Biblioteca.jsx` | Lee el Context y filtra los guardados por Jugado, Jugando o Quiero jugar |
 | `/juego/:id` | `#/juego/:id` | `DetalleJuego.jsx` | Lee el ID con `useParams()`, pide el juego con `useJuego(id)` y permite cambiar el estado, consultar la reseña guardada y editarla |
-| `*` | Cualquier ruta desconocida detrás de `#` | `NoEncontrado.jsx` | Muestra 404 y permite volver a Tendencia |
+| `*` | Cualquier ruta desconocida detrás de `#` | `NoEncontrado.jsx` | Muestra 404 y permite volver a Home |
 
-Tendencia, Catálogo y la ficha contemplan carga, fallo de petición y falta
+Home, Buscador y la ficha contemplan carga, fallo de petición y falta
 de conexión. Si la API indica que un juego no existe, la ficha también
-muestra `NoEncontrado`. Las pantallas acceden a FreeToGame mediante los hooks y las funciones de `src/data/api.js`.
+muestra `NoEncontrado`. Las pantallas acceden a RAWG mediante los hooks y las funciones de `src/data/api.js`.
 
 ## Navegación entre pantallas
 
 - `Routes` y `Route` definen las rutas en `App.jsx`.
 - `BarraPestanas` usa `NavLink` para enlazar las tres secciones.
-- `TarjetaJuego` usa `Link` para abrir la ficha del ID de esa tarjeta.
+- `TarjetaJuego` y `FilaJuego` usan `Link` para abrir la ficha de ese juego.
 - Los juegos guardados en Biblioteca también enlazan a su ficha.
-- `DetalleJuego` usa `useNavigate` para el botón que vuelve al Catálogo.
-- `NoEncontrado` permite regresar a Tendencia.
+- `DetalleJuego` usa `useNavigate` para el botón que vuelve al Buscador.
+- `NoEncontrado` permite regresar a Home.
 
 ## Reseñas dentro de la ficha
 
@@ -55,7 +55,7 @@ esa base ni escribir `#` a mano.
 2. Pulsar una tarjeta de la API, recargar su dirección `#/juego/ID` y volver.
 3. Abrir la ficha de un ID inexistente y distinguir No encontrado de un fallo
    de red al pedir los datos.
-4. Abrir `#/ruta-inventada` y volver a Tendencia desde No encontrado.
+4. Abrir `#/ruta-inventada` y volver a Home desde No encontrado.
 5. Cambiar entre las tres pestañas y usar Atrás y Adelante del navegador.
 6. Recargar `#/catalogo` y `#/biblioteca` directamente.
 7. Cambiar el estado de un juego y comprobar que aparece en Biblioteca.

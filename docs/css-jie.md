@@ -12,11 +12,11 @@ Cada componente de la tabla importa su fichero `Nombre.module.css` y utiliza sus
 
 `Portada` admite una clase adicional por props, para que la ficha pueda redondear su portada sin un selector global. La lista conserva dos tarjetas por fila desde móvil con `repeat(2, minmax(0, 1fr))`.
 
-Al migrar las pantallas se retiraron `navegacion.css` y su importación. Se conservaron `HashRouter` y el registro del service worker. El `index.css` conserva variables, estilos generales y las reglas que aún utilizan los componentes de Marc. Su migración debe coordinarse antes de quitar esas reglas.
+Al migrar las pantallas se retiraron `navegacion.css` y su importación. Se conservaron `HashRouter` y el registro del service worker. El `index.css` conserva las variables y los estilos generales.
 
 ## Estilos compartidos que quedan por revisar
 
-Chips, Cargando, ErrorCarga, Vacio y SinConexion todavía usan sus reglas globales. Biblioteca ya importa `Biblioteca.module.css`, aunque conserva dos clases fuera del módulo. La clase `stack` no tiene definición y `card-meta` sigue siendo global.
+Con el rediseño, Marc pasó Chips a `Chips.module.css` y Cargando, ErrorCarga, Vacio y SinConexion a un módulo compartido, `Aviso.module.css`. Biblioteca usa solo su módulo y ya no quedan clases globales (`stack` y `card-meta` se retiraron).
 
 ## Comprobación visual
 

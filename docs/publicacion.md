@@ -15,7 +15,7 @@ El 16/12/2026, la [ejecución de GitHub Actions](https://github.com/DAM-CITM-26/
 sus rutas internas (`/catalogo`, `/biblioteca`, etc.). No se añade
 `/playlog/` a cada enlace.
 
-El [workflow](../.github/workflows/publicar.yml) usa Node.js 22 en Ubuntu. Para las PR dirigidas a `main` ejecuta `npm ci`, `npm run lint` y `npm run build`. El paso `postbuild` llama a [generar-service-worker.mjs](../scripts/generar-service-worker.mjs) para crear `dist/sw.js`. Las pruebas de Vitest se ejecutan por separado.
+El [workflow](../.github/workflows/publicar.yml) usa Node.js 22 en Ubuntu. Para las PR dirigidas a `main` ejecuta `npm ci`, `npm run lint` y `npm run build`. El paso `postbuild` llama a [generar-service-worker.mjs](../scripts/generar-service-worker.mjs) para crear `dist/sw.js`. Las pruebas de Vitest se ejecutan por separado. El paso de compilación recibe la clave de RAWG del secret `VITE_RAWG_KEY` del repositorio (Settings → Secrets and variables → Actions); sin ella, la web publicada no carga juegos.
 
 Cuando se integra un cambio en `main`, el workflow sube `dist/` y publica su contenido en Pages. También admite una ejecución manual sobre `main`.
 
@@ -47,7 +47,7 @@ En desarrollo, usar también la ruta `/playlog/` que muestra Vite.
 
 ## Comprobación después de publicar
 
-- Entrar en Tendencia, Catálogo y Biblioteca con las pestañas.
+- Entrar en Home, Buscador y Biblioteca con las pestañas.
 - Abrir un juego desde una tarjeta y recargar su ficha.
 - Recargar `#/catalogo` y `#/biblioteca` directamente.
 - Abrir `#/ruta-inventada` y comprobar la página No encontrado.

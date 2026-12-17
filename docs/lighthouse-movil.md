@@ -17,15 +17,15 @@ Lighthouse se ejecuta en la app publicada, con perfil móvil, no en `npm run dev
 
 ## 1. Recorrido de la app publicada
 
-Recorrer Tendencia → Catálogo → ficha de un juego → marcar estado → abrir reseña → puntuar y escribir → Guardar → comprobar estrellas y texto debajo de los estados → Biblioteca → volver a la ficha → editar → Cancelar. Probar también una URL desconocida y un ID que no exista.
+Recorrer Home → Buscador → ficha de un juego → marcar estado → abrir reseña → puntuar y escribir → Guardar → comprobar estrellas y texto debajo de los estados → Biblioteca → volver a la ficha → editar → Cancelar. Probar también una URL desconocida y un ID que no exista.
 
-Usar un ID obtenido del catálogo real; no dar por hecho que el juego `1` existe en FreeToGame.
+Usar un ID obtenido del catálogo real; no dar por hecho que el juego `1` existe en RAWG.
 
 | Pantalla o estado | Captura móvil | Resultado y observaciones |
 | --- | --- | --- |
-| Tendencia con chips y dos tarjetas por fila | Pendiente | Pendiente |
-| Catálogo y búsqueda | Pendiente | Pendiente |
-| Catálogo sin resultados | Pendiente | Pendiente |
+| Home con dos tarjetas por fila | Pendiente | Pendiente |
+| Buscador: géneros y búsqueda | Pendiente | Pendiente |
+| Buscador sin resultados | Pendiente | Pendiente |
 | Ficha y estado en Biblioteca | Pendiente | Pendiente |
 | Panel de reseña abierto | Pendiente | Pendiente |
 | Reseña guardada visible en la ficha | Pendiente | Pendiente |
@@ -40,8 +40,8 @@ Guardar las capturas o informes y enlazarlos en el capítulo. Repetir después d
 
 | Pantalla | Accesibilidad antes | Después | Rendimiento antes | Después | Corrección o explicación | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- |
-| Tendencia | — | — | — | — | Pendiente | Pendiente |
-| Catálogo | — | — | — | — | Pendiente | Pendiente |
+| Home | — | — | — | — | Pendiente | Pendiente |
+| Buscador | — | — | — | — | Pendiente | Pendiente |
 | Ficha | — | — | — | — | Pendiente | Pendiente |
 | Biblioteca | — | — | — | — | Pendiente | Pendiente |
 | No encontrado | — | — | — | — | Pendiente | Pendiente |
@@ -82,7 +82,7 @@ Panel de reseña abierto: resultado de accesibilidad y evidencia pendientes.
 | Se recupera al volver la conexión | Pendiente | Pendiente |
 | Recibe una nueva versión sin borrar la biblioteca | Pendiente | Pendiente |
 
-`localStorage` conserva datos en ese navegador/dispositivo; no los sincroniza entre móviles o navegadores. La API sigue necesitando conexión. La caché del service worker guarda los archivos de la interfaz, no las respuestas de FreeToGame.
+`localStorage` conserva datos en ese navegador/dispositivo; no los sincroniza entre móviles o navegadores. La API sigue necesitando conexión. La caché del service worker guarda los archivos de la interfaz, no las respuestas de RAWG.
 
 ## 5. Matriz de usabilidad
 
